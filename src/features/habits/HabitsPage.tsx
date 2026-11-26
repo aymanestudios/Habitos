@@ -1,11 +1,11 @@
 import { PageSkeleton } from '@/components/Skeleton'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
 import { LoadError } from '@/components/LoadError'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Card } from '@/components/Card'
 import { ChoiceChips } from '@/components/ChoiceChips'
 import { Icon } from '@/components/Icon'
-import { Mascot } from '@/components/Mascot'
 import { PageHeader } from '@/components/PageHeader'
 import { HABITS_TABS, SectionTabs } from '@/components/SectionTabs'
 import { CATEGORY_LABEL, CATEGORY_OPTIONS, DIFFICULTY_LABEL, habitMeta } from './habitRules'
@@ -94,7 +94,7 @@ export function HabitsPage() {
 
       {habits.isSuccess && active.length === 0 && (
         <Card className="flex flex-col items-center text-center">
-          <Mascot pose="gym" className="mb-2 h-32" />
+          <LiveMascot pose="gym" greet="encourage" className="h-32" wrapperClassName="mb-2" />
           <h2 className="text-lg font-bold">Aún no tienes hábitos</h2>
           <p className="mt-1 text-muted">Crea el primero y empieza tu racha.</p>
           <Link

@@ -794,3 +794,103 @@
   .habit-row-done::before { display: none; }
 }
 .xp-chip-team { background: var(--brand); color: var(--on-brand); font-size: 0.9rem; }
+
+/* ===== MASCOTA REACTIVA (features/mascot) — solo transform ===== */
+@keyframes mascot-happy {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(0) scale(1.06, 0.92); }
+  55% { transform: translateY(-14%) scale(0.97, 1.06); }
+  80% { transform: translateY(0) scale(1.04, 0.95); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes mascot-excited {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.07, 0.9); }
+  35% { transform: translateY(-20%) scale(0.96, 1.08) rotate(-4deg); }
+  55% { transform: translateY(0) scale(1.06, 0.93); }
+  72% { transform: translateY(-12%) scale(0.98, 1.04) rotate(4deg); }
+  88% { transform: translateY(0) scale(1.02, 0.98); }
+}
+@keyframes mascot-celebrate {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  12% { transform: translateY(-16%) rotate(-7deg) scale(1.08); }
+  28% { transform: translateY(0) rotate(6deg) scale(1.06); }
+  44% { transform: translateY(-16%) rotate(-6deg) scale(1.08); }
+  60% { transform: translateY(0) rotate(5deg) scale(1.05); }
+  80% { transform: translateY(-6%) rotate(-2deg) scale(1.02); }
+}
+@keyframes mascot-encourage {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-3%) rotate(-5deg); }
+  50% { transform: translateX(3%) rotate(5deg); }
+  75% { transform: translateX(-1.5%) rotate(-2deg); }
+}
+@keyframes mascot-achievement {
+  0% { transform: scale(0.85) rotate(0deg); }
+  25% { transform: scale(1.22) rotate(-9deg); }
+  45% { transform: scale(0.97) rotate(7deg); }
+  65% { transform: scale(1.1) rotate(-4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@keyframes mascot-team {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  15% { transform: translateY(-22%) rotate(-8deg) scale(1.08); }
+  30% { transform: translateY(0) rotate(0deg) scale(1.02, 0.95); }
+  50% { transform: translateY(-22%) rotate(8deg) scale(1.08); }
+  65% { transform: translateY(0) rotate(0deg) scale(1.02, 0.95); }
+  82% { transform: translateY(-8%) rotate(-3deg); }
+}
+@keyframes mascot-levelup {
+  0% { transform: translateY(8%) scale(0.7); }
+  18% { transform: translateY(-30%) scale(1.18) rotate(-10deg); }
+  34% { transform: translateY(0) scale(1.04, 0.92); }
+  50% { transform: translateY(-24%) scale(1.14) rotate(10deg); }
+  66% { transform: translateY(0) scale(1.04, 0.94); }
+  84% { transform: translateY(-10%) scale(1.06) rotate(-3deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+@utility mascot-happy { animation: mascot-happy 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@utility mascot-excited { animation: mascot-excited 1s ease-in-out both; }
+@utility mascot-celebrate { animation: mascot-celebrate 1.5s ease-in-out both; }
+@utility mascot-encourage { animation: mascot-encourage 0.9s ease-in-out both; }
+@utility mascot-achievement { animation: mascot-achievement 1.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@utility mascot-team { animation: mascot-team 2.4s ease-in-out both; }
+@utility mascot-levelup { animation: mascot-levelup 2.6s ease-in-out both; }
+/* Fuera de pantalla no se gasta batería en bucles infinitos (la reacción ya es corta) */
+.mascot-paused { animation-play-state: paused !important; }
+
+/* ===== MUELLES (springs) sin librerías: curvas linear() que rebotan como un muelle =====
+   Navegadores sin linear() usan la curva de respaldo (ease-out con rebote suave). */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-spring-soft: cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+    --ease-spring-soft: linear(0, 0.041 2.4%, 0.161 5.1%, 0.583 12.6%, 0.77 16.8%, 0.902 21.2%, 0.984 26%, 1.031 31.4%, 1.046 35.1%, 1.049 39.6%, 1.039 46.6%, 1.009 62.6%, 0.998 74%, 1);
+  }
+}
+
+/* Barra del reto en equipo: crece con muelle y los hitos se encienden */
+.team-bar-fill { transition: width 0.9s var(--ease-spring-soft); }
+.team-bar-mark {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 9999px;
+  background: var(--line);
+  transform: translateY(-50%) scale(0.8);
+  transition: transform 0.4s var(--ease-spring), background-color 0.3s;
+}
+.team-bar-mark-on { background: rgb(255 255 255 / 0.9); transform: translateY(-50%) scale(1.25); }
+
+/* Botones con muelle al soltar (al pulsar ya se hunden; al soltar rebotan un poco) */
+.btn-primary, .btn-fab { transition: transform 0.25s var(--ease-spring), border-bottom-width 0.08s, filter 0.15s; }
+.btn-primary:active, .btn-fab:active { transition-duration: 0.06s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .team-bar-fill, .team-bar-mark { transition: none; }
+}

@@ -6,6 +6,8 @@ import { HabitRow } from '@/components/HabitRow'
 import { Icon } from '@/components/Icon'
 import { LevelBar } from '@/components/LevelBar'
 import { Mascot } from '@/components/Mascot'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
+import { greetOnce } from '@/features/mascot/mascotBus'
 import { MOOD_ANIMATION, MOOD_POSE, mascotMood, reactionFor } from './mascotRules'
 import { easyStart, takeRecap, welcomeFor } from './homeRules'
 import { HomeChallenges } from '@/features/challenges/HomeChallenges'
@@ -68,6 +70,7 @@ export function DashboardPage() {
 
   // "+20 XP" que vuela a la barra de nivel: la cantidad la dice el servidor en cada toque
   const celebrations = useCelebrations()
+  const [greet] = useState(greetOnce) // la mascota saluda al entrar, una vez por sesión
   const addProgress = useAddProgress(from, today, (xpDelta, change) => {
     if (xpDelta !== 0) {
       celebrations.xp(xpDelta)
@@ -86,9 +89,8 @@ export function DashboardPage() {
   const allDone = summary.total > 0 && summary.done === summary.total
   const ready = profile.isSuccess && habits.isSuccess && logs.isSuccess
 
-  // Celebración: confeti y baile de la mascota al pasar de "día incompleto" a "día completo".
+  // Celebración: confeti y baile de la mascota (por el bus) al pasar de "día incompleto" a "día completo".
   // Al abrir la app o cambiar entre Hoy/Ayer no se dispara (solo cuando TÚ completas el día).
-  const [celebrating, setCelebrating] = useState(false)
 
   // Datos de un vistazo, resumen semanal y actividad de amigos (0017 y 0012)
   const glance = useTodayGlance()
@@ -129,16 +131,12 @@ export function DashboardPage() {
     return () => window.clearTimeout(timer)
   }, [sharePrompt])
   const lastDay = useRef<{ date: string; allDone: boolean } | null>(null)
-  const celebrationTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
     if (!ready) return
     const last = lastDay.current
     if (last && last.date === date && !last.allDone && allDone) {
       celebrations.celebrate({ kind: 'day', done: summary.done, total: summary.total })
-      setCelebrating(true)
-      window.clearTimeout(celebrationTimer.current)
-      celebrationTimer.current = window.setTimeout(() => setCelebrating(false), 1200)
     }
     lastDay.current = { date, allDone }
   }, [ready, date, allDone])
@@ -169,7 +167,6 @@ export function DashboardPage() {
   useEffect(
     () => () => {
       window.clearTimeout(reactionTimer.current)
-      window.clearTimeout(celebrationTimer.current)
     },
     [],
   )
@@ -373,7 +370,7 @@ export function DashboardPage() {
 
         {!hasHabits ? (
           <Card className="flex flex-col items-center text-center">
-            <Mascot pose="gym" className="mb-2 h-32" />
+            <LiveMascot pose="gym" greet="encourage" className="h-32" wrapperClassName="mb-2" />
             <h2 className="text-lg font-bold">Aún no tienes hábitos</h2>
             <p className="mt-1 text-muted">Crea el primero y empieza tu racha.</p>
             <Link
@@ -399,15 +396,13 @@ export function DashboardPage() {
                     {isToday ? (reaction?.text ?? mascot.text) : message.text}
                   </p>
                 </div>
-                <div
-                  key={reaction ? reaction.id : mascot.mood}
-                  className={`hidden shrink-0 origin-bottom min-[400px]:block ${reaction ? 'animate-hop' : MOOD_ANIMATION[mascot.mood]}`}
-                >
-                  <Mascot
-                    pose={reaction ? 'gym' : MOOD_POSE[mascot.mood]}
-                    className={`h-20 max-w-[110px] object-contain origin-bottom ${celebrating ? 'animate-tada' : ''}`}
-                  />
-                </div>
+                <LiveMascot
+                  greet={greet}
+                  pose={MOOD_POSE[mascot.mood]}
+                  idleClass={MOOD_ANIMATION[mascot.mood]}
+                  className="h-20 max-w-[110px] object-contain"
+                  wrapperClassName="hidden shrink-0 min-[400px]:block"
+                />
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2 text-sm font-bold">

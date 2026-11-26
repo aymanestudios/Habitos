@@ -20,10 +20,15 @@ export function TeamKindIcon({ kind, className = 'h-5 w-5' }: { kind: TeamKind; 
 
 /** Barra conjunta repartida: tu parte (turquesa) y la de tu compañero (dorado). Se rellena suave. */
 export function SplitBar({ mine, theirs, className = 'h-3' }: { mine: number; theirs: number; className?: string }) {
+  const total = mine + theirs
   return (
-    <div className={`flex w-full overflow-hidden rounded-full bg-surface-2 ${className}`} aria-hidden="true">
-      <span className="h-full bg-brand transition-[width] duration-700 ease-out" style={{ width: `${mine}%` }} />
-      <span className="h-full bg-accent transition-[width] duration-700 ease-out" style={{ width: `${theirs}%` }} />
+    <div className={`team-bar relative flex w-full overflow-hidden rounded-full bg-surface-2 ${className}`} aria-hidden="true">
+      <span className="team-bar-fill h-full bg-brand" style={{ width: `${mine}%` }} />
+      <span className="team-bar-fill h-full bg-accent" style={{ width: `${theirs}%` }} />
+      {/* Hitos: 25, 50 y 75 %. Se iluminan al pasarlos */}
+      {[25, 50, 75].map((mark) => (
+        <span key={mark} className={`team-bar-mark ${total >= mark ? 'team-bar-mark-on' : ''}`} style={{ left: `${mark}%` }} />
+      ))}
     </div>
   )
 }

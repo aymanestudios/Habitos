@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 import { Avatar } from '@/components/Avatar'
 import { Icon } from '@/components/Icon'
-import { Mascot } from '@/components/Mascot'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
 import { KindPreview } from '@/features/rewards/RewardArt'
 import { RARITY } from '@/features/rewards/rewardRules'
 import { burst, burstFrom } from '@/lib/confetti'
@@ -128,7 +128,7 @@ function LevelUp({ from, to, onClose }: { from: number; to: number; onClose: () 
   return (
     <Stage label={`Nivel ${to} alcanzado`} onClose={onClose}>
       <div className="animate-cel-mascot relative">
-        <Mascot pose="star" className="h-32 drop-shadow-xl" />
+        <LiveMascot state="levelUp" className="h-32 drop-shadow-xl" />
       </div>
       <div ref={badge} className={`cel-level-badge relative -mt-3 ${final ? 'cel-level-final' : ''}`}>
         <span key={shown} className="animate-cel-num block">{shown}</span>
@@ -230,7 +230,7 @@ function DayDone({ total, onClose }: { total: number; onClose: () => void }) {
   }, [])
   return (
     <TopCard label="¡Día completo!" onClose={onClose} ms={3800}>
-      <Mascot pose="cheer" className="animate-hop h-14 shrink-0" />
+      <LiveMascot state="celebrate" className="h-14" wrapperClassName="shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-extrabold leading-tight">¡Día completo!</span>
         <span className="block text-sm text-muted">
@@ -258,7 +258,7 @@ function TeamDone({ item, onClose }: { item: Extract<Celebration, { kind: 'team'
           <Avatar name={item.me.name} photo={item.me.avatarPath} color={item.me.avatarColor} className="h-20 w-20 text-2xl ring-4 ring-white/90" />
         </div>
         <div className="animate-cel-mascot -mx-3 z-10">
-          <Mascot pose="cheer" className="h-24 drop-shadow-xl" />
+          <LiveMascot state="teamSuccess" className="h-24 drop-shadow-xl" />
         </div>
         <div className="animate-cel-right">
           <Avatar name={item.partner.name} photo={item.partner.avatarPath} color={item.partner.avatarColor} className="h-20 w-20 text-2xl ring-4 ring-white/90" />

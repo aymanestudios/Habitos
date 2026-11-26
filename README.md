@@ -11,6 +11,7 @@ Qué hay:
 - **Amigos:** código de amigo, solicitudes, ranking semanal, actividad con reacciones, perfil de amigo con privacidad, fotos de progreso (`docs/FOTOS.md`).
 - **Rachas compartidas** con fuego que evoluciona (`docs/FUEGO.md`) y **retos en equipo**: dos amigos suman km, páginas, minutos… hasta una meta común (`docs/RETOS.md`).
 - **Celebraciones** con cola (XP que vuela a la barra, subida de nivel, logros, reto cumplido) (`docs/CELEBRACIONES.md`) y **"Tu día"**, el resumen animado del día anterior con el panda (`docs/TU-DIA.md`).
+- **Mascota reactiva**: estados (feliz, emocionada, celebra, nivel, logro, equipo) que reaccionan a XP y celebraciones (`docs/ANIMACIONES.md`).
 - **Logros:** 31 recompensas cosméticas (`docs/RECOMPENSAS.md`) y **skins del panda** con cápsula sorpresa cada 7 días cumplidos (`docs/SKINS.md`).
 - **Avisos al móvil** (recordatorios, toques, racha en peligro, retos, buenos días): `docs/AVISOS.md`.
 - **PWA instalable** con modo oscuro (`docs/PWA.md`).

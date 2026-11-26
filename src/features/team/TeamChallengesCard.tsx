@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
 import { Card } from '@/components/Card'
 import { Icon } from '@/components/Icon'
-import { Mascot } from '@/components/Mascot'
 import { Skeleton } from '@/components/Skeleton'
 import { challengeTitle, shortProgress } from '@/features/challenges/challengeRules'
 import { useChallenges } from '@/features/challenges/useChallenges'
@@ -51,7 +51,7 @@ export function TeamChallengesCard({ friends }: { friends: TeamFriend[] }) {
 
       {team.isSuccess && list.length === 0 && oldFlash.length === 0 && (
         <div className="mt-4 flex items-center gap-3 rounded-3xl bg-surface-2 p-4">
-          <Mascot pose="laptop" className="h-16 shrink-0" />
+          <LiveMascot pose="laptop" idleClass="animate-float" className="h-16" wrapperClassName="shrink-0" />
           <p className="text-sm">
             <span className="block font-bold">Aún no tenéis retos</span>
             <span className="text-muted">Propón uno: 20 km entre los dos, 100 páginas, una semana de estudio…</span>

@@ -9,6 +9,7 @@ import { enqueue, levelChange } from './celebrationRules'
 import type { Celebration } from './celebrationRules'
 import { flyXp, trackPointer } from './xpFlyer'
 import { TeamWatcher } from '@/features/team/TeamWatcher'
+import { visualEvent } from '@/features/mascot/mascotBus'
 
 // Celebraciones de toda la app en UN sitio, con cola: nunca hay dos ventanas a la vez.
 // Las pantallas solo avisan ("ha pasado esto"); qué se ve y en qué orden se decide aquí.
@@ -103,6 +104,7 @@ export function CelebrationProvider({ children }: { children: ReactNode }) {
   const xp = useCallback((amount: number, text?: string) => {
     if (!Number.isFinite(amount) || (amount === 0 && !text)) return
     flyXp(amount, text)
+    visualEvent({ type: 'XP_GAINED', amount }) // la mascota reacciona solo si ganas XP (lo confirma el servidor)
     setAnnounce(text ?? (amount > 0 ? `Has ganado ${amount} XP` : `Se han quitado ${Math.abs(amount)} XP`))
   }, [])
 
@@ -112,6 +114,15 @@ export function CelebrationProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const onLevel = useCallback((from: number, to: number) => celebrate({ kind: 'level', from, to }), [celebrate])
+
+  // Qué hace la mascota de Inicio cuando sale una celebración (la de nivel y la de equipo llevan su propia mascota dentro)
+  useEffect(() => {
+    if (!active) return
+    if (active.kind === 'day') visualEvent({ type: 'DAILY_GOAL_COMPLETED' })
+    else if (active.kind === 'rewards') {
+      visualEvent({ type: 'ACHIEVEMENT_UNLOCKED', epic: active.rewards.some((r) => r.rarity === 'epic' || r.rarity === 'legendary') })
+    }
+  }, [active])
 
   const api = useMemo<Api>(() => ({ celebrate, xp, busy: active !== null }), [celebrate, xp, active])
 

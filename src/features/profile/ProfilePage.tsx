@@ -99,7 +99,7 @@ export function ProfilePage() {
         </Card>
       )}
 
-      {/* Tu compañero: Xeno. (Las skins de colección siguen en Logros; de momento no visten a Xeno: docs/XENO.md) */}
+      {/* Tu compañero: Xeno */}
       <Card className="flex items-center gap-4">
         <Mascot pose="idle" className="h-20 shrink-0" />
         <div className="min-w-0 flex-1">

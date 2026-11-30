@@ -14,7 +14,6 @@ import type { XenoClip } from '@/features/mascot/xenoClips'
 import { easyStart, takeRecap, welcomeFor } from './homeRules'
 import { HomeChallenges } from '@/features/challenges/HomeChallenges'
 import { HomeTeam } from '@/features/team/HomeTeam'
-import { TicketNotice } from '@/features/skins/TicketNotice'
 import type { Welcome } from './homeRules'
 import { useTodayGlance, useWeekRecap } from './useHome'
 import { WeekRecapSheet } from './WeekRecapSheet'
@@ -378,8 +377,6 @@ export function DashboardPage() {
         <HomeTeam />
         <HomeChallenges />
 
-        {/* Ticket de skin ganado (7 días cumplidos) */}
-        <TicketNotice />
 
         {!hasHabits ? (
           <Card className="flex flex-col items-center text-center">

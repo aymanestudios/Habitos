@@ -224,13 +224,6 @@ function RewardsScene() {
         <Sparkle className="-top-2 left-[55%]" delay={300} />
         <Sparkle className="bottom-0 left-[44%] h-3.5 w-3.5" delay={1100} />
       </div>
-      <div className="ob-up mt-4 flex items-center gap-3 rounded-2xl bg-accent-soft p-3" style={d(800)}>
-        <span className="ticket-shine flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent text-2xl shadow-card">🎟️</span>
-        <div className="min-w-0">
-          <p className="text-sm font-extrabold text-accent-ink">Ticket de cápsula</p>
-          <p className="text-xs font-semibold text-muted">Cada 7 días cumplidos · skin misteriosa</p>
-        </div>
-      </div>
     </Frame>
   )
 }

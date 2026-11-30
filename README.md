@@ -12,7 +12,7 @@ Qué hay:
 - **Rachas compartidas** con fuego que evoluciona (`docs/FUEGO.md`) y **retos en equipo**: dos amigos suman km, páginas, minutos… hasta una meta común (`docs/RETOS.md`).
 - **Celebraciones** con cola (XP que vuela a la barra, subida de nivel, logros, reto cumplido) (`docs/CELEBRACIONES.md`) y **"Tu día"**, el resumen animado del día anterior con Xeno (`docs/TU-DIA.md`).
 - **Xeno**, la mascota: 9 animaciones oficiales, controlador con prioridades y catálogo de 40 animaciones (`docs/XENO.md`).
-- **Logros:** 31 recompensas cosméticas (`docs/RECOMPENSAS.md`) y **skins de colección** (dibujadas sobre el antiguo panda; ver `docs/XENO.md`) con cápsula sorpresa cada 7 días cumplidos (`docs/SKINS.md`).
+- **Logros:** 31 recompensas cosméticas (`docs/RECOMPENSAS.md`).
 - **Avisos al móvil** (recordatorios, toques, racha en peligro, retos, buenos días): `docs/AVISOS.md`.
 - **PWA instalable** con modo oscuro (`docs/PWA.md`).
 
@@ -85,7 +85,6 @@ src/
 │   ├── streaks/     # rachas compartidas (fuego)
 │   ├── posts/       # fotos de progreso
 │   ├── rewards/     # pantalla Logros
-│   ├── skins/       # skins de colección y cápsulas
 │   ├── onboarding/  # tutorial de bienvenida
 │   ├── profile/     # pantalla Perfil
 │   ├── stats/       # estadísticas
@@ -94,7 +93,7 @@ src/
 └── styles/       # colores y estilos globales (index.css)
 supabase/         # migraciones SQL (0001-0027) y Edge Function send-reminders
 docs/             # una guía por funcionalidad (ver abajo)
-tools/            # scripts para preparar imágenes (skins, icono)
+scripts/          # xeno-convert.py: convierte un GIF oficial de Xeno al formato de la app
 ```
 
 ## Reglas del proyecto
@@ -117,7 +116,7 @@ Con el botón de control de código fuente de VS Code (Commit y Sync). `.env.loc
 - [docs/COPIAS-SEGURIDAD.md](docs/COPIAS-SEGURIDAD.md): copias completas (base de datos, cuentas y fotos) y cómo restaurar.
 - [docs/BETA.md](docs/BETA.md): lista de comprobación antes de la beta privada.
 - [docs/EMAILS.md](docs/EMAILS.md): confirmar email, recuperar contraseña, correo propio (SMTP), plantillas y cifrado.
-- Por funcionalidad: XP-Y-RACHAS, AVISOS, FOTOS, FUEGO, RETOS, RECOMPENSAS, SKINS, MASCOTA, PWA.
+- Por funcionalidad: XP-Y-RACHAS, AVISOS, FOTOS, FUEGO, RETOS, RECOMPENSAS, XENO, PWA.
 
 ## Siguiente
 

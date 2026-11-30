@@ -223,8 +223,8 @@ function FinalScreen({ onEnter, replay }: { onEnter: () => void; replay: boolean
   return (
     <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
       <div className="relative mb-4 flex h-60 w-60 items-center justify-center sm:h-72 sm:w-72">
-        <span aria-hidden="true" className="capsule-rays absolute -inset-10 rounded-full" />
-        <span aria-hidden="true" className="capsule-glow absolute inset-10 rounded-full bg-accent-soft blur-xl" />
+        <span aria-hidden="true" className="glow-rays absolute -inset-10 rounded-full" />
+        <span aria-hidden="true" className="glow-pulse absolute inset-10 rounded-full bg-accent-soft blur-xl" />
         <div ref={mascot} className="ob-drop relative">
           <div className="ob-idle" style={{ animationDelay: '1s' }}>
             <Mascot pose="jump" className="h-48 drop-shadow-[0_14px_18px_rgb(0_0_0/0.15)] sm:h-56" />

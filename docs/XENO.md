@@ -1,6 +1,6 @@
 # Xeno — la mascota de Progress&Go
 
-Xeno sustituye al panda rojo en toda la app. Se usan **exactamente** los archivos oficiales (9 animaciones + icono): no se ha dibujado ni inventado nada.
+Xeno es la mascota de la app (sustituye al antiguo panda rojo, que se ha eliminado por completo). Se usan **exactamente** los archivos oficiales (9 animaciones + icono): no se ha dibujado ni inventado nada.
 
 ## Recursos
 
@@ -129,9 +129,9 @@ Total: **12 listas**, **12 con clip alternativo**, **10 preparadas** (sin evento
 | Tu día | intro `read` + saludo · XP (`levelUp` si subiste, si no salto doble) · equipo · cierre (`calm` si fue flojo: ánimo, nunca reproche) |
 | Ventanas de celebración | nivel `magic` (más grande cada 5 niveles) · logro épico `trophy` · equipo `jump` · día completo `trophy` |
 
-## Skins (importante)
-Las 5 skins de colección (`public/skins`) son dibujos del **panda**. **No se ha borrado nada**: siguen siendo de cada usuario y se ven en Logros. Pero **ya no visten a la mascota**: Xeno sale siempre como Xeno. Los textos se han cambiado para no prometer lo contrario.
-Propuesta segura: dibujar las 5 skins sobre Xeno y **reutilizar los mismos identificadores**. Así cada usuario conserva lo que desbloqueó, sin migración ni cambios en Supabase. Cuando existan, basta con que `Mascot` vuelva a pintar la skin equipada.
+## Skins (eliminadas)
+Las skins del panda (tarjeta de Logros, cápsula, aviso de ticket en Inicio, paso del tutorial, dibujos de `public/skins` y su código) se han **quitado de la web**.
+En **Supabase no se ha borrado nada**: las tablas y funciones de skins y tickets siguen ahí, sin usarse, así que es reversible. Si algún día se quieren borrar del todo, se hace con una migración aparte y revisada.
 
 ## Añadir o cambiar una animación (sin tocar la arquitectura)
 1. Convierte el GIF oficial: `python3 scripts/xeno-convert.py mi.gif nombre` (crea el animado y el estático en `public/xeno`, e imprime la duración).

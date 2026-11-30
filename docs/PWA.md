@@ -1,6 +1,6 @@
 # App instalable (PWA)
 
-> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+> **Nota:** la mascota es **Xeno** (`docs/XENO.md`). Donde abajo dice "panda" o "skins", es historial: el panda y las skins ya no existen en la web.
 
 
 Progress&Go se puede instalar como una app, con su icono de panda y sin la barra del navegador.

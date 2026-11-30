@@ -1,6 +1,6 @@
 # Tutorial de bienvenida
 
-> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+> **Nota:** la mascota es **Xeno** (`docs/XENO.md`). Donde abajo dice "panda" o "skins", es historial: el panda y las skins ya no existen en la web.
 
 
 La primera vez que alguien entra (tras registrarse), el panda le enseña la app: bienvenida → 6 pasos → final con confeti.
@@ -29,6 +29,6 @@ Al terminar la primera vez lleva a Inicio y, si aún no hay hábitos, "Crear mi 
 - Forzarlo de nuevo en una cuenta (SQL): `update public.profiles set onboarded_at = null where id = '<id>';` y borrar `pg-onboarded:<id>` del navegador.
 
 ## Icono de la app
-Panda rojo redibujado en vectorial (`public/favicon.svg`) a partir de la imagen original (`tools/vectorize_icon.py`).
+Icono oficial de Xeno en `public/icons/` (ver `docs/XENO.md`).
 PNG generados desde ese SVG: `favicon.png` (64), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` y `icon-maskable-512.png` (Android, con margen de seguridad).
 El service worker pasó a `v4` para que los móviles cojan los iconos nuevos.

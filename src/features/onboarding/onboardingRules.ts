@@ -57,7 +57,7 @@ export const TOUR_STEPS: TourStep[] = [
     tab: 'Logros',
     title: 'Logros y recompensas',
     says: '¡Hay muchas cosas por conseguir! Cumple objetivos, alcanza nuevos hitos y desbloquea recompensas.',
-    points: ['Insignias, marcos, accesorios y efectos', 'Cada 7 días cumplidos: un ticket de cápsula', 'Dentro hay una skin sorpresa de colección'],
+    points: ['Insignias, marcos, accesorios y efectos', 'Se desbloquean solas al cumplir objetivos'],
     pose: 'trophy',
     side: 'left',
   },

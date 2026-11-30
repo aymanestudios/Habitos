@@ -1,4 +1,4 @@
-> **Actualización:** la mascota ahora es **Xeno** (ver `docs/XENO.md`). Lo de abajo sobre el panda y sus movimientos CSS queda como historial.
+> **Actualización:** la mascota ahora es **Xeno** (ver `docs/XENO.md`). El panda y las skins se han eliminado; lo de abajo queda solo como historial.
 
 # Animaciones y mascota reactiva
 

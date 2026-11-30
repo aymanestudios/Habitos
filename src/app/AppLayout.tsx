@@ -63,7 +63,7 @@ export function AppLayout() {
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-line bg-surface px-4 py-6 md:flex">
         <div className="mb-8 flex items-center gap-3 px-2">
           <img
-            src="/icon-192.png"
+            src="/icons/xeno-192.png"
             alt=""
             aria-hidden="true"
             width={40}

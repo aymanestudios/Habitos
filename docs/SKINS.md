@@ -1,5 +1,8 @@
 # Skins del panda (gacha)
 
+> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+
+
 Cosmético puro: **no da XP ni ventajas**.
 
 ## Cómo se consiguen

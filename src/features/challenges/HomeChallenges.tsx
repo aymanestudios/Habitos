@@ -28,7 +28,7 @@ function saveSeen(ids: string[]) {
   }
 }
 
-// Retos relámpago en Inicio: los activos (máx. 2) y, una vez, la celebración del panda al cumplir uno.
+// Retos relámpago en Inicio: los activos (máx. 2) y, una vez, la celebración de Xeno al cumplir uno.
 export function HomeChallenges() {
   const challenges = useChallenges(true)
   const [party, setParty] = useState<Challenge | null>(null)
@@ -51,7 +51,7 @@ export function HomeChallenges() {
     <div className="space-y-3">
       {party && (
         <Card className="animate-pop-in flex items-center gap-3">
-          <Mascot pose="cheer" className="animate-tada h-16 shrink-0" />
+          <Mascot pose="trophy" className="h-16 shrink-0" />
           <div className="min-w-0 flex-1">
             <p className="font-bold">¡Reto cumplido con {party.partnerName}!</p>
             <p className="text-sm text-muted">{challengeTitle(party)}. Buen trabajo en equipo.</p>

@@ -1,5 +1,8 @@
 # Mascota: poses y dónde salen
 
+> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+
+
 Imágenes en `public/mascota/` (WebP sin fondo, 23-41 KB). Componente: `<Mascot pose="..." />`.
 
 | Pose | Archivo | Dónde |

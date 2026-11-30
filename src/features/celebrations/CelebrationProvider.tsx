@@ -18,7 +18,7 @@ type Api = {
   celebrate: (item: Celebration) => void
   /** "+15 XP" (o un aviso corto) que vuela hacia la barra de nivel. `amount` = XP real del servidor. */
   xp: (amount: number, text?: string) => void
-  /** true mientras se ve una celebración grande o mediana (para que el panda de Inicio no "compita"). */
+  /** true mientras se ve una celebración grande o mediana (para que Xeno en Inicio no "compita"). */
   busy: boolean
 }
 
@@ -104,24 +104,25 @@ export function CelebrationProvider({ children }: { children: ReactNode }) {
   const xp = useCallback((amount: number, text?: string) => {
     if (!Number.isFinite(amount) || (amount === 0 && !text)) return
     flyXp(amount, text)
-    visualEvent({ type: 'XP_GAINED', amount }) // la mascota reacciona solo si ganas XP (lo confirma el servidor)
+    visualEvent({ type: 'XP_GAINED', amount }) // Xeno reacciona solo si ganas XP (lo confirma el servidor)
     setAnnounce(text ?? (amount > 0 ? `Has ganado ${amount} XP` : `Se han quitado ${Math.abs(amount)} XP`))
   }, [])
 
   const onNews = useCallback((text: string) => {
     flyXp(0, text, 'team')
+    visualEvent({ type: 'TEAM_PROGRESS' }, `team-news:${text}`) // aportación confirmada de tu compañero/a (27)
     setAnnounce(text)
   }, [])
 
   const onLevel = useCallback((from: number, to: number) => celebrate({ kind: 'level', from, to }), [celebrate])
 
-  // Qué hace la mascota de Inicio cuando sale una celebración (la de nivel y la de equipo llevan su propia mascota dentro)
+  // Xeno en las celebraciones: las ventanas de nivel, equipo, día completo y logro épico llevan SU Xeno dentro
+  // (un solo Xeno celebrando cada vez). El aviso pequeño de logro no lo lleva: ahí reacciona el Xeno de Inicio.
+  // La clave identifica el evento real: el mismo logro nunca hace reaccionar dos veces.
   useEffect(() => {
-    if (!active) return
-    if (active.kind === 'day') visualEvent({ type: 'DAILY_GOAL_COMPLETED' })
-    else if (active.kind === 'rewards') {
-      visualEvent({ type: 'ACHIEVEMENT_UNLOCKED', epic: active.rewards.some((r) => r.rarity === 'epic' || r.rarity === 'legendary') })
-    }
+    if (!active || active.kind !== 'rewards') return
+    const special = active.rewards.some((r) => r.rarity === 'epic' || r.rarity === 'legendary')
+    if (!special) visualEvent({ type: 'REWARD_UNLOCKED', special }, `rewards:${active.rewards.map((r) => r.id).sort().join(',')}`)
   }, [active])
 
   const api = useMemo<Api>(() => ({ celebrate, xp, busy: active !== null }), [celebrate, xp, active])

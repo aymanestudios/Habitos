@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { LiveMascot } from '@/features/mascot/LiveMascot'
+import { Mascot } from '@/components/Mascot'
 import { Link } from 'react-router'
 import { Card } from '@/components/Card'
 import { Icon } from '@/components/Icon'
@@ -84,7 +84,7 @@ export function StatsPage() {
 
       {!hasData ? (
         <Card className="flex flex-col items-center text-center">
-          <LiveMascot pose="star" greet="encourage" className="h-32" wrapperClassName="mb-2" />
+          <Mascot pose="read" className="mb-2 h-32" />
           <h2 className="text-lg font-bold">Aún no hay nada que medir</h2>
           <p className="mt-1 text-muted">Crea un hábito diario y márcalo unos días: aquí verás cómo avanzas.</p>
           <Link to="/habitos/nuevo" className="btn-primary mt-4 inline-flex items-center gap-2 px-5 py-3">

@@ -1,37 +1,55 @@
 import { useSyncExternalStore } from 'react'
-import { accepts, MASCOT_STATES, stateForEvent } from './mascotStates'
+import { accepts, durationOf, stateForEvent } from './mascotStates'
 import type { MascotState, Reaction, VisualEvent } from './mascotStates'
 
-// Un único sitio donde la mascota se entera de lo que pasa. Cualquier mascota montada (Inicio, una
-// celebración…) lee de aquí; ninguna decide por su cuenta. La reacción dura lo que dice su estado y luego
-// se borra sola: la mascota vuelve a su reposo sin que nadie lo ordene.
+// El controlador de Xeno: un único sitio donde se entera de lo que pasa.
+// Las pantallas y vigilantes avisan con visualEvent(evento, clave). Aquí se decide:
+//   1) si es un evento repetido (misma clave = mismo evento real) → se ignora;
+//   2) qué estado le toca (mascotStates);
+//   3) si puede interrumpir lo que está sonando (prioridades).
+// Cada Xeno montado (LiveMascot) escucha y lo reproduce si está a la vista. Las celebraciones grandes
+// (ventanas) van aparte, por la cola de CelebrationProvider: nunca se superponen.
 
 let current: Reaction | null = null
 let counter = 0
 let timer: number | undefined
 const listeners = new Set<() => void>()
 
+// Claves de eventos ya vistos en esta sesión (las de nivel/logros además se guardan por dispositivo en sus vigilantes)
+const seenKeys: string[] = []
+const SEEN_MAX = 100
+
 function emit() {
   listeners.forEach((listener) => listener())
 }
 
 export function reactMascot(state: MascotState) {
-  const spec = MASCOT_STATES[state]
-  if (spec.ms <= 0) return
+  const ms = durationOf(state)
+  if (ms <= 0) return
   const now = Date.now()
   if (!accepts(current, state, now)) return
   counter += 1
-  current = { state, id: counter, until: now + spec.ms }
+  current = { state, id: counter, until: now + ms }
   window.clearTimeout(timer)
   timer = window.setTimeout(() => {
     current = null
     emit()
-  }, spec.ms)
+  }, ms)
   emit()
 }
 
-/** Para el sistema de celebraciones: "ha pasado esto" → la mascota reacciona si corresponde. */
-export function visualEvent(event: VisualEvent) {
+/** ¿Ya se reaccionó a este evento? (y lo apunta). Sin clave, cada aviso es un evento nuevo. */
+export function isDuplicateEvent(key: string | undefined): boolean {
+  if (!key) return false
+  if (seenKeys.includes(key)) return true
+  seenKeys.push(key)
+  if (seenKeys.length > SEEN_MAX) seenKeys.shift()
+  return false
+}
+
+/** "Ha pasado esto" → Xeno reacciona si corresponde. `key` identifica el evento real (p. ej. `level:7`). */
+export function visualEvent(event: VisualEvent, key?: string) {
+  if (isDuplicateEvent(key)) return
   const state = stateForEvent(event)
   if (state) reactMascot(state)
 }
@@ -47,7 +65,7 @@ export function useMascotReaction(): Reaction | null {
   return useSyncExternalStore(subscribe, () => current)
 }
 
-// Saludo de la mascota al entrar en la app: una vez por sesión (no cada vez que vuelves a Inicio)
+// Saludo de Xeno al entrar en la app: una vez por sesión (no cada vez que vuelves a Inicio ni en cada render)
 let greeted = false
 export function greetOnce(): MascotState | undefined {
   if (greeted) return undefined
@@ -58,5 +76,5 @@ export function greetOnce(): MascotState | undefined {
   } catch {
     // sin almacenamiento: con la variable basta
   }
-  return 'happy'
+  return 'welcome'
 }

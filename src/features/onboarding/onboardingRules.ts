@@ -9,10 +9,10 @@ export type TourStep = {
   id: StepId
   tab: string // cómo se llama la sección en la barra de navegación
   title: string
-  says: string // lo que dice el panda (bocadillo)
+  says: string // lo que dice Xeno (bocadillo)
   points: string[] // 2-3 ideas cortas
   pose: MascotPose
-  side: 'left' | 'right' // dónde se coloca el panda
+  side: 'left' | 'right' // dónde se coloca Xeno
 }
 
 export const TOUR_STEPS: TourStep[] = [
@@ -22,7 +22,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: 'Tus hábitos',
     says: '¡Empezamos por lo más importante! Crea tus hábitos y avanza poco a poco. ¡Cada pequeño paso cuenta!',
     points: ['Cada día, unos días o X veces por semana', 'Con meta de número: vasos, páginas, minutos…', 'Márcalos en Inicio y pon recordatorios'],
-    pose: 'gym',
+    pose: 'checklist',
     side: 'left',
   },
   {
@@ -31,7 +31,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: 'XP y niveles',
     says: 'Cada vez que cumples un hábito ganas experiencia. ¡Cuanto más avances, más subirás de nivel!',
     points: ['Fácil 10 XP · Media 20 · Difícil 30', '+20 XP extra si completas todo el día', 'Cada nivel pide un poco más que el anterior'],
-    pose: 'star',
+    pose: 'magic',
     side: 'right',
   },
   {
@@ -40,7 +40,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: 'Rachas y constancia',
     says: 'La constancia es la clave. Mantén tus hábitos y construye tu racha. ¡Y también puedes compartirla con un amigo!',
     points: ['Un día cuenta si haces el 70 % de tus hábitos', '2 congelaciones al mes por si un día falla', 'Racha compartida: un fuego que crece entre los dos'],
-    pose: 'default',
+    pose: 'jump',
     side: 'left',
   },
   {
@@ -49,7 +49,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: 'Amigos y retos',
     says: '¡Esto es todavía más divertido acompañado! Añade amigos, mira sus progresos y motivaos mutuamente.',
     points: ['Añádelos con tu código de amigo', 'Retos en equipo: sumad juntos hasta la meta', 'Comparte fotos de tus hábitos (si quieres)'],
-    pose: 'laptop',
+    pose: 'wave',
     side: 'right',
   },
   {
@@ -57,8 +57,8 @@ export const TOUR_STEPS: TourStep[] = [
     tab: 'Logros',
     title: 'Logros y recompensas',
     says: '¡Hay muchas cosas por conseguir! Cumple objetivos, alcanza nuevos hitos y desbloquea recompensas.',
-    points: ['Insignias, marcos, accesorios y efectos', 'Cada 7 días cumplidos: un ticket de cápsula', 'Dentro hay una skin sorpresa para tu panda'],
-    pose: 'star',
+    points: ['Insignias, marcos, accesorios y efectos', 'Cada 7 días cumplidos: un ticket de cápsula', 'Dentro hay una skin sorpresa de colección'],
+    pose: 'trophy',
     side: 'left',
   },
   {
@@ -67,7 +67,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: 'Tu perfil',
     says: 'Este es tu espacio. Mira cómo vas progresando y personalízalo para hacerlo tuyo.',
     points: ['Tu nivel, tus rachas y tus estadísticas', 'Foto, colores, frase y tema claro u oscuro', 'Tú decides qué ven tus amigos'],
-    pose: 'default',
+    pose: 'read',
     side: 'right',
   },
 ]

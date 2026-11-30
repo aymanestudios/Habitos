@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { Avatar } from '@/components/Avatar'
 import { Icon } from '@/components/Icon'
 import { LiveMascot } from '@/features/mascot/LiveMascot'
+import { isBigLevel } from '@/features/mascot/mascotStates'
 import { KindPreview } from '@/features/rewards/RewardArt'
 import { RARITY } from '@/features/rewards/rewardRules'
 import { burst, burstFrom } from '@/lib/confetti'
@@ -128,7 +129,7 @@ function LevelUp({ from, to, onClose }: { from: number; to: number; onClose: () 
   return (
     <Stage label={`Nivel ${to} alcanzado`} onClose={onClose}>
       <div className="animate-cel-mascot relative">
-        <LiveMascot state="levelUp" className="h-32 drop-shadow-xl" />
+        <LiveMascot play={isBigLevel(to) ? 'bigLevel' : 'levelUp'} pose="idle" className="h-32 drop-shadow-xl" />
       </div>
       <div ref={badge} className={`cel-level-badge relative -mt-3 ${final ? 'cel-level-final' : ''}`}>
         <span key={shown} className="animate-cel-num block">{shown}</span>
@@ -167,6 +168,8 @@ function RewardBig({ rewards, onClose }: { rewards: RewardLite[]; onClose: () =>
   const rarity = RARITY[main.rarity]
   return (
     <Stage label={`Nuevo logro: ${main.title}`} onClose={onClose} tone={main.rarity === 'legendary' ? 'gold' : 'violet'}>
+      {/* Xeno celebra la insignia especial (39) con su trofeo */}
+      <LiveMascot play="achievement" pose="trophy" className="h-20 drop-shadow-xl" wrapperClassName="animate-cel-mascot mb-2" />
       <p className="animate-cel-up text-[13px] font-extrabold uppercase tracking-[0.18em] text-white/80">
         Nuevo logro · {rarity.label}
       </p>
@@ -230,7 +233,7 @@ function DayDone({ total, onClose }: { total: number; onClose: () => void }) {
   }, [])
   return (
     <TopCard label="¡Día completo!" onClose={onClose} ms={3800}>
-      <LiveMascot state="celebrate" className="h-14" wrapperClassName="shrink-0" />
+      <LiveMascot play="celebrate" pose="jump" className="h-14" wrapperClassName="shrink-0" />
       <span className="min-w-0 flex-1">
         <span className="block text-lg font-extrabold leading-tight">¡Día completo!</span>
         <span className="block text-sm text-muted">
@@ -258,7 +261,7 @@ function TeamDone({ item, onClose }: { item: Extract<Celebration, { kind: 'team'
           <Avatar name={item.me.name} photo={item.me.avatarPath} color={item.me.avatarColor} className="h-20 w-20 text-2xl ring-4 ring-white/90" />
         </div>
         <div className="animate-cel-mascot -mx-3 z-10">
-          <LiveMascot state="teamSuccess" className="h-24 drop-shadow-xl" />
+          <LiveMascot play="teamSuccess" pose="idle" className="h-24 drop-shadow-xl" />
         </div>
         <div className="animate-cel-right">
           <Avatar name={item.partner.name} photo={item.partner.avatarPath} color={item.partner.avatarColor} className="h-20 w-20 text-2xl ring-4 ring-white/90" />

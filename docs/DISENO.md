@@ -1,5 +1,8 @@
 # Identidad visual
 
+> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+
+
 Nombre: **Progress&Go** (se cambia en `src/lib/constants.ts` y en `index.html`).
 
 Objetivo: moderna, premium, minimalista y juvenil. Transmite **productividad, progreso y motivación**, sin parecerse a Notion ni a Duolingo.

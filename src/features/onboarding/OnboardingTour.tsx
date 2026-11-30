@@ -9,7 +9,7 @@ import { burstFrom } from '@/lib/confetti'
 import { LAST_SCREEN, TOUR_STEPS, clampScreen, stepAt } from './onboardingRules'
 import { TourScene } from './TourScenes'
 
-// Tutorial de bienvenida: pantalla completa por encima de la app, con el panda como guía.
+// Tutorial de bienvenida: pantalla completa por encima de la app, con Xeno como guía.
 // Bienvenida → 6 pasos → final con confeti. Se avanza con botones, flechas del teclado o deslizando.
 // Con "reducir movimiento" del sistema todo aparece sin animaciones (regla global en index.css).
 
@@ -41,7 +41,7 @@ function ArrowIcon({ back = false }: { back?: boolean }) {
   )
 }
 
-/** El panda hablando: se balancea mientras aparecen las palabras del bocadillo, luego flota. */
+/** Xeno hablando: se balancea mientras aparecen las palabras del bocadillo, luego flota. */
 function Guide({ pose, text, side, size = 'h-28 sm:h-32', startDelay = 200 }: {
   pose: MascotPose
   text: string
@@ -67,7 +67,7 @@ function Guide({ pose, text, side, size = 'h-28 sm:h-32', startDelay = 200 }: {
         }`}
         style={{ animationDelay: `${startDelay}ms`, transformOrigin: side === 'right' ? '100% 100%' : '0% 100%' }}
       >
-        {/* Piquito del bocadillo, apuntando al panda */}
+        {/* Piquito del bocadillo, apuntando a Xeno */}
         <span
           aria-hidden="true"
           className={`absolute -bottom-[2px] h-4 w-4 rotate-45 border-b-2 border-line bg-surface ${
@@ -144,13 +144,13 @@ function WelcomeScreen({ name, onStart, onSkip }: { name: string | null; onStart
         </svg>
         <div className="ob-drop relative">
           <div className="ob-idle" style={{ animationDelay: '1s' }}>
-            <Mascot pose="default" className="h-44 drop-shadow-[0_14px_18px_rgb(0_0_0/0.15)] sm:h-52" />
+            <Mascot pose="wave" className="h-44 drop-shadow-[0_14px_18px_rgb(0_0_0/0.15)] sm:h-52" />
           </div>
         </div>
       </div>
 
       <span className="ob-up mb-3 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-brand-ink" style={delay(500)}>
-        <img src="/favicon.svg" alt="" aria-hidden="true" width={18} height={18} className="h-[18px] w-[18px]" />
+        <img src="/icons/xeno-favicon-64.png" alt="" aria-hidden="true" width={18} height={18} className="h-[18px] w-[18px] rounded-[5px]" />
         {APP_NAME}
       </span>
       <h1 id="ob-title" tabIndex={-1} className="outline-none ob-up max-w-md text-3xl font-extrabold leading-tight sm:text-4xl" style={delay(600)}>
@@ -191,7 +191,7 @@ function StepScreen({ screen }: { screen: number }) {
         <div className="mt-4">
           <Guide pose={step.pose} text={step.says} side={step.side} size="h-28 sm:h-32 [@media(max-height:700px)]:h-20" startDelay={300} />
         </div>
-        {/* En pantallas muy bajitas (iPhone SE) basta con el panda y la escena */}
+        {/* En pantallas muy bajitas (iPhone SE) basta con Xeno y la escena */}
         <ul className="mt-1 space-y-2 [@media(max-height:700px)]:hidden">
           {step.points.map((point, i) => (
             <li key={point} className="ob-up flex items-start gap-2.5 text-[15px] font-semibold" style={delay(700 + i * 110)}>
@@ -227,7 +227,7 @@ function FinalScreen({ onEnter, replay }: { onEnter: () => void; replay: boolean
         <span aria-hidden="true" className="capsule-glow absolute inset-10 rounded-full bg-accent-soft blur-xl" />
         <div ref={mascot} className="ob-drop relative">
           <div className="ob-idle" style={{ animationDelay: '1s' }}>
-            <Mascot pose="cheer" className="h-48 drop-shadow-[0_14px_18px_rgb(0_0_0/0.15)] sm:h-56" />
+            <Mascot pose="jump" className="h-48 drop-shadow-[0_14px_18px_rgb(0_0_0/0.15)] sm:h-56" />
           </div>
         </div>
       </div>

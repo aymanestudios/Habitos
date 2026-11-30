@@ -235,7 +235,7 @@ export function CapsuleOpening({ open, onClose, canOpen, unlimited, equippedId }
                 onClick={() => equip.mutate(skin.id)}
                 className="btn-primary px-5 py-3"
               >
-                {isEquipped ? 'Es tu compañero ✓' : 'Ponérsela a mi panda'}
+                {isEquipped ? 'Equipada ✓' : 'Equiparla'}
               </button>
               {again && (
                 <button

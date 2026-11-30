@@ -36,7 +36,7 @@ export function TicketNotice() {
 
   return (
     <Card className="animate-pop-in flex items-center gap-3">
-      <Mascot pose="cheer" className="animate-hop h-16 shrink-0" />
+      <Mascot pose="magic" className="h-16 shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="font-bold">{count === 1 ? '¡Has ganado un ticket!' : `¡Has ganado ${count} tickets!`}</p>
         <p className="text-sm text-muted">7 días cumplidos. Abre tu cápsula sorpresa.</p>

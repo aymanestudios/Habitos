@@ -1,5 +1,8 @@
 # Tutorial de bienvenida
 
+> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+
+
 La primera vez que alguien entra (tras registrarse), el panda le enseña la app: bienvenida → 6 pasos → final con confeti.
 
 ## Pasos (solo funciones que existen)

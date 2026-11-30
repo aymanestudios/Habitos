@@ -1,5 +1,8 @@
 # Celebraciones (src/features/celebrations)
 
+> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+
+
 Un solo sitio (`CelebrationProvider`, montado en `AppLayout`) decide qué se celebra y cuándo. Las pantallas solo avisan.
 Todo sale de datos del **servidor**: el XP que devuelve `add_habit_progress`, el nivel de `get_my_progress`, los logros de `get_my_rewards` y los retos de `get_my_team_challenges`. Nada se calcula en la pantalla.
 

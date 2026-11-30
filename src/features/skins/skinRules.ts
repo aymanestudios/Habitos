@@ -1,4 +1,4 @@
-// Skins del panda (gacha). TypeScript puro.
+// Skins de colección (gacha), dibujadas sobre la antigua mascota. Siguen siendo de cada usuario; de momento no visten a Xeno (docs/XENO.md). TypeScript puro.
 // Los tickets, la cápsula y las skins las decide el SERVIDOR (0022). Aquí solo se interpreta lo que devuelve.
 // Las skins son un misterio: el cliente solo conoce las que ya tienes.
 

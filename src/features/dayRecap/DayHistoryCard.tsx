@@ -15,10 +15,10 @@ export function DayHistoryCard({ today }: { today: string }) {
 
   return (
     <Card className="flex items-center gap-4">
-      <Mascot pose="default" className="hidden h-20 shrink-0 min-[400px]:block" />
+      <Mascot pose="read" className="hidden h-20 shrink-0 min-[400px]:block" />
       <div className="min-w-0 flex-1">
         <h2 className="text-lg font-bold">Tu día en Progress&amp;Go</h2>
-        <p className="text-sm text-muted">Repasa con el panda cómo te fue.</p>
+        <p className="text-sm text-muted">Repasa con Xeno cómo te fue.</p>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {days.map((day, i) => (
             <button

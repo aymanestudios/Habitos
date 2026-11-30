@@ -1,5 +1,5 @@
 import { PageSkeleton } from '@/components/Skeleton'
-import { LiveMascot } from '@/features/mascot/LiveMascot'
+import { Mascot } from '@/components/Mascot'
 import { LoadError } from '@/components/LoadError'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -94,7 +94,7 @@ export function HabitsPage() {
 
       {habits.isSuccess && active.length === 0 && (
         <Card className="flex flex-col items-center text-center">
-          <LiveMascot pose="gym" greet="encourage" className="h-32" wrapperClassName="mb-2" />
+          <Mascot pose="wave" className="mb-2 h-32" />
           <h2 className="text-lg font-bold">Aún no tienes hábitos</h2>
           <p className="mt-1 text-muted">Crea el primero y empieza tu racha.</p>
           <Link

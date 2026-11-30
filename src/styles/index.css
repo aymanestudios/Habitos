@@ -573,7 +573,7 @@
 @keyframes ob-drift { 0%, 100% { translate: 0 0; } 50% { translate: 18px -14px; } }
 .ob-drift { animation: ob-drift 9s ease-in-out infinite; }
 
-/* Entrada del panda en la bienvenida: cae, rebota y se queda flotando */
+/* Entrada de Xeno en la bienvenida: cae, rebota y se queda flotando */
 @keyframes ob-drop {
   0% { opacity: 0; transform: translateY(-60px) scale(0.6) rotate(-8deg); }
   55% { opacity: 1; transform: translateY(8px) scale(1.06, 0.94) rotate(2deg); }
@@ -582,7 +582,7 @@
 }
 .ob-drop { animation: ob-drop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
 
-/* El panda "habla": se balancea mientras aparecen las palabras del bocadillo */
+/* Xeno "habla": se balancea mientras aparecen las palabras del bocadillo */
 @keyframes ob-talk {
   0%, 100% { transform: translateY(0) rotate(0); }
   30% { transform: translateY(-3px) rotate(-2.5deg); }
@@ -795,69 +795,33 @@
 }
 .xp-chip-team { background: var(--brand); color: var(--on-brand); font-size: 0.9rem; }
 
-/* ===== MASCOTA REACTIVA (features/mascot) — solo transform ===== */
-@keyframes mascot-happy {
-  0% { transform: translateY(0) scale(1, 1); }
-  25% { transform: translateY(0) scale(1.06, 0.92); }
-  55% { transform: translateY(-14%) scale(0.97, 1.06); }
-  80% { transform: translateY(0) scale(1.04, 0.95); }
-  100% { transform: translateY(0) scale(1, 1); }
+/* ===== XENO (features/mascot) — solo transform =====
+   Xeno ya trae su propia animación (clips oficiales). El CSS solo añade el "pop" de entrada de los
+   momentos grandes (nivel, logro, reto) y un pequeño "asentarse" al volver al reposo. */
+@keyframes mascot-pop {
+  0% { transform: scale(0.82); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1.3); }
+  22% { transform: scale(1.1); animation-timing-function: ease-in-out; }
+  38% { transform: scale(0.97); animation-timing-function: ease-in-out; }
+  52% { transform: scale(1.02); }
+  64%, 100% { transform: scale(1); }
 }
-@keyframes mascot-excited {
-  0%, 100% { transform: translateY(0) scale(1, 1); }
-  15% { transform: translateY(0) scale(1.07, 0.9); }
-  35% { transform: translateY(-20%) scale(0.96, 1.08) rotate(-4deg); }
-  55% { transform: translateY(0) scale(1.06, 0.93); }
-  72% { transform: translateY(-12%) scale(0.98, 1.04) rotate(4deg); }
-  88% { transform: translateY(0) scale(1.02, 0.98); }
+@keyframes mascot-pop-big {
+  0% { transform: translateY(6%) scale(0.6); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1.3); }
+  14% { transform: translateY(0) scale(1.16); opacity: 1; animation-timing-function: ease-in-out; }
+  26% { transform: scale(0.95, 1.04); animation-timing-function: ease-in-out; }
+  38% { transform: scale(1.04, 0.97); }
+  48%, 100% { transform: scale(1); opacity: 1; }
 }
-@keyframes mascot-celebrate {
-  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-  12% { transform: translateY(-16%) rotate(-7deg) scale(1.08); }
-  28% { transform: translateY(0) rotate(6deg) scale(1.06); }
-  44% { transform: translateY(-16%) rotate(-6deg) scale(1.08); }
-  60% { transform: translateY(0) rotate(5deg) scale(1.05); }
-  80% { transform: translateY(-6%) rotate(-2deg) scale(1.02); }
+@keyframes mascot-settle {
+  0% { transform: scale(1, 1); }
+  40% { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
 }
-@keyframes mascot-encourage {
-  0%, 100% { transform: translateX(0) rotate(0deg); }
-  25% { transform: translateX(-3%) rotate(-5deg); }
-  50% { transform: translateX(3%) rotate(5deg); }
-  75% { transform: translateX(-1.5%) rotate(-2deg); }
-}
-@keyframes mascot-achievement {
-  0% { transform: scale(0.85) rotate(0deg); }
-  25% { transform: scale(1.22) rotate(-9deg); }
-  45% { transform: scale(0.97) rotate(7deg); }
-  65% { transform: scale(1.1) rotate(-4deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
-@keyframes mascot-team {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  15% { transform: translateY(-22%) rotate(-8deg) scale(1.08); }
-  30% { transform: translateY(0) rotate(0deg) scale(1.02, 0.95); }
-  50% { transform: translateY(-22%) rotate(8deg) scale(1.08); }
-  65% { transform: translateY(0) rotate(0deg) scale(1.02, 0.95); }
-  82% { transform: translateY(-8%) rotate(-3deg); }
-}
-@keyframes mascot-levelup {
-  0% { transform: translateY(8%) scale(0.7); }
-  18% { transform: translateY(-30%) scale(1.18) rotate(-10deg); }
-  34% { transform: translateY(0) scale(1.04, 0.92); }
-  50% { transform: translateY(-24%) scale(1.14) rotate(10deg); }
-  66% { transform: translateY(0) scale(1.04, 0.94); }
-  84% { transform: translateY(-10%) scale(1.06) rotate(-3deg); }
-  100% { transform: translateY(0) scale(1); }
-}
-@utility mascot-happy { animation: mascot-happy 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
-@utility mascot-excited { animation: mascot-excited 1s ease-in-out both; }
-@utility mascot-celebrate { animation: mascot-celebrate 1.5s ease-in-out both; }
-@utility mascot-encourage { animation: mascot-encourage 0.9s ease-in-out both; }
-@utility mascot-achievement { animation: mascot-achievement 1.7s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
-@utility mascot-team { animation: mascot-team 2.4s ease-in-out both; }
-@utility mascot-levelup { animation: mascot-levelup 2.6s ease-in-out both; }
-/* Fuera de pantalla no se gasta batería en bucles infinitos (la reacción ya es corta) */
-.mascot-paused { animation-play-state: paused !important; }
+@utility mascot-pop { animation: mascot-pop 1.4s both; }
+@utility mascot-pop-big { animation: mascot-pop-big 2.2s both; }
+@utility mascot-settle { animation: mascot-settle 0.32s ease-out both; }
+/* Fuera de pantalla no se gasta batería en bucles */
+.mascot-paused, .mascot-paused * { animation-play-state: paused !important; }
 
 /* ===== MUELLES (springs) sin librerías: curvas linear() que rebotan como un muelle =====
    Navegadores sin linear() usan la curva de respaldo (ease-out con rebote suave). */

@@ -101,19 +101,19 @@ export function teamLines(recap: DayRecap): string[] {
   })
 }
 
-export type Closing = { title: string; text: string; pose: 'cheer' | 'gym' | 'sleep' | 'star' }
+export type Closing = { title: string; text: string; pose: 'jump' | 'checklist' | 'calm' | 'trophy' }
 
 /** Cierre según cómo fue el día. Sin culpa: descansar también vale. */
 export function closingFor(recap: DayRecap): Closing {
   const pct = dayPercent(recap)
   const anything = recap.completed > 0 || recap.xp > 0 || recap.team.some((t) => t.mineDay > 0)
   if (!anything) {
-    return { title: 'No todos los días salen como esperamos', text: 'Lo importante es poder volver a intentarlo. Hoy es un buen día para eso.', pose: 'sleep' }
+    return { title: 'No todos los días salen como esperamos', text: 'Lo importante es poder volver a intentarlo. Hoy es un buen día para eso.', pose: 'calm' }
   }
   if ((pct !== null && pct >= 70) || (pct === null && recap.completed >= 2) || recap.team.some((t) => t.completed)) {
-    return { title: '¡Menudo día!', text: 'Sigue construyendo tu progreso. Hoy tienes otra oportunidad de brillar.', pose: recap.newRecord ? 'star' : 'cheer' }
+    return { title: '¡Menudo día!', text: 'Sigue construyendo tu progreso. Hoy tienes otra oportunidad de brillar.', pose: recap.newRecord ? 'trophy' : 'jump' }
   }
-  return { title: 'Avanzaste a tu ritmo', text: 'Cada paso cuenta. Hoy tienes otra oportunidad.', pose: 'gym' }
+  return { title: 'Avanzaste a tu ritmo', text: 'Cada paso cuenta. Hoy tienes otra oportunidad.', pose: 'checklist' }
 }
 
 const LONG = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })

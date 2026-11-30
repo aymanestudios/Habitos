@@ -15,7 +15,6 @@ import type { ThemeChoice } from '@/lib/theme'
 import { AccountCard } from './AccountCard'
 import { AvatarEditor } from './AvatarEditor'
 import { Mascot } from '@/components/Mascot'
-import { useEquippedSkin } from '@/features/skins/useSkins'
 import { openOnboarding } from '@/features/onboarding/useOnboarding'
 import { PrivacyCard } from './PrivacyCard'
 import { StyleCard } from './StyleCard'
@@ -30,7 +29,6 @@ const THEMES: { value: ThemeChoice; label: string }[] = [
 ]
 
 export function ProfilePage() {
-  const companion = useEquippedSkin()
   const [theme, setTheme] = useTheme()
   const profile = useProfile()
   const progress = useProgress()
@@ -101,19 +99,14 @@ export function ProfilePage() {
         </Card>
       )}
 
-      {/* Tu compañero: la skin equipada (se cambia en Logros) */}
-      {companion && (
-        <Card className="flex items-center gap-4">
-          <Mascot className="h-20 shrink-0" />
-          <div className="min-w-0 flex-1">
-            <p className="text-sm text-muted">Tu compañero</p>
-            <p className="truncate text-lg font-bold">{companion.name}</p>
-            <Link to="/logros" className="text-sm font-bold text-brand-ink">
-              Cambiar skin →
-            </Link>
-          </div>
-        </Card>
-      )}
+      {/* Tu compañero: Xeno. (Las skins de colección siguen en Logros; de momento no visten a Xeno: docs/XENO.md) */}
+      <Card className="flex items-center gap-4">
+        <Mascot pose="idle" className="h-20 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm text-muted">Tu compañero</p>
+          <p className="truncate text-lg font-bold">Xeno</p>
+        </div>
+      </Card>
 
       {progress.isError && (
         <LoadError what="tu progreso" onRetry={() => void progress.refetch()} />
@@ -171,13 +164,13 @@ export function ProfilePage() {
 
       <AccountCard />
 
-      {/* Discreto: volver a ver la introducción del panda */}
+      {/* Discreto: volver a ver la introducción con Xeno */}
       <button
         type="button"
         onClick={openOnboarding}
         className="mx-auto flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-muted transition-colors hover:bg-surface-2 hover:text-ink"
       >
-        <img src="/favicon.svg" alt="" aria-hidden="true" width={18} height={18} className="h-[18px] w-[18px]" />
+        <img src="/icons/xeno-favicon-64.png" alt="" aria-hidden="true" width={18} height={18} className="h-[18px] w-[18px] rounded-[5px]" />
         Ver tutorial de bienvenida
       </button>
     </div>

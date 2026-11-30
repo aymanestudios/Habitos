@@ -1,6 +1,8 @@
 // Qué dice y cómo se mueve la mascota según cómo te va. TypeScript puro.
 // Tono siempre amable: anima, nunca riñe.
 
+import type { XenoClip } from '@/features/mascot/xenoClips'
+
 export type MascotMood = 'sleepy' | 'hello' | 'cheer' | 'proud' | 'party' | 'worried' | 'rest' | 'new'
 
 export type MascotInput = {
@@ -13,7 +15,7 @@ export type MascotInput = {
 }
 
 const LINES: Record<MascotMood, string[]> = {
-  new: ['¡Hola! Soy tu panda. Crea tu primer hábito y empezamos juntos.'],
+  new: ['¡Hola! Soy Xeno. Crea tu primer hábito y empezamos juntos.'],
   sleepy: ['Buenos días… *bosteza* ¿Empezamos con algo fácil?', 'Aún con legañas, pero listo para ayudarte.'],
   hello: ['¡Hoy es buen día para sumar XP!', 'Un hábito pequeño ya cuenta. ¿Cuál hacemos primero?', '¡Vamos allá! Yo te animo desde aquí.'],
   cheer: ['¡Bien! Ya has empezado, lo más difícil.', 'Sigue así, lo estás haciendo genial.', '¡Paso a paso! Cada uno suma.'],
@@ -46,34 +48,22 @@ export function mascotMood(input: MascotInput): { mood: MascotMood; text: string
   return { mood, text }
 }
 
-// Animación de la mascota para cada ánimo (clases completas para Tailwind)
-export const MOOD_ANIMATION: Record<MascotMood, string> = {
-  new: 'animate-hop',
-  sleepy: 'animate-breathe',
-  hello: 'animate-float',
-  cheer: 'animate-hop',
-  proud: 'animate-hop',
-  party: 'animate-tada',
-  worried: 'animate-wiggle',
-  rest: 'animate-breathe',
-}
-
-// Pose del panda para cada ánimo (imágenes en public/mascota)
-export const MOOD_POSE: Record<MascotMood, 'default' | 'sleep' | 'gym' | 'star' | 'cheer' | 'laptop'> = {
-  new: 'default',
+// Clip de reposo de Xeno para cada ánimo (public/xeno; catálogo en features/mascot/xenoAnimations.ts)
+export const MOOD_POSE: Record<MascotMood, XenoClip> = {
+  new: 'wave',
   sleepy: 'sleep',
-  hello: 'default',
-  cheer: 'gym',
-  proud: 'gym',
-  party: 'cheer',
-  worried: 'default',
+  hello: 'idle',
+  cheer: 'checklist',
+  proud: 'checklist',
+  party: 'jump',
+  worried: 'calm', // ánimo cercano, nunca castigo
   rest: 'sleep',
 }
 
 const REACTIONS = ['¡Uno menos!', '¡Eso es!', '¡Bien hecho!', '¡Sumando!', '¡Así se hace!', '¡Me encanta verte así!']
 
 /**
- * Lo que dice el panda justo al completar un hábito (unos segundos).
+ * Lo que dice Xeno justo al completar un hábito (unos segundos).
  * null si el día ya está completo (eso lo celebra el ánimo "party" con confeti).
  */
 export function reactionFor(done: number, total: number, seed: string): string | null {

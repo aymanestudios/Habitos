@@ -139,7 +139,7 @@ export function applyDelta(logs: LogRow[], habit: Habit, date: string, delta: nu
   return next === 0 ? others : [...others, { habit_id: habit.id, local_date: date, value: next }]
 }
 
-/** Texto animado del panda según cómo va el día. Tono siempre positivo. */
+/** Texto animado de Xeno según cómo va el día. Tono siempre positivo. */
 export function dayMessage(
   summary: DaySummary,
   isToday: boolean,

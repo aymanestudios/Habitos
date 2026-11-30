@@ -2,7 +2,7 @@
 // Regla de oro: NUNCA toca las llamadas a Supabase (otro dominio) ni nada que no sea GET.
 // Así los datos (hábitos, XP, sesión) siempre vienen del servidor y no se quedan "viejos".
 // Si cambias este archivo, sube el número de VERSION para limpiar la caché antigua.
-const VERSION = 'v4'
+const VERSION = 'v5' // v5: Xeno (mascota e icono nuevos)
 const SHELL = `pg-shell-${VERSION}`
 const STATIC = `pg-static-${VERSION}`
 
@@ -63,7 +63,7 @@ self.addEventListener('fetch', (event) => {
   } else if (url.pathname.startsWith('/assets/')) {
     event.respondWith(cacheFirst(request)) // archivos con hash en el nombre: nunca cambian
   } else {
-    event.respondWith(staleWhileRevalidate(request)) // iconos, mascota, manifest
+    event.respondWith(staleWhileRevalidate(request)) // iconos, Xeno (clips: solo los que se usan), manifest
   }
 })
 
@@ -78,8 +78,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title || 'Progress&Go', {
       body: data.body || 'Tienes un recordatorio.',
-      icon: '/icon-192.png',
-      badge: '/icon-192.png',
+      icon: '/icons/xeno-192.png',
+      badge: '/icons/xeno-192.png',
       tag: data.tag,
       data: { url: data.url || '/recordatorios' },
     }),

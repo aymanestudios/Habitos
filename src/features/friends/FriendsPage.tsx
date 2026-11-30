@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { LiveMascot } from '@/features/mascot/LiveMascot'
+import { Mascot } from '@/components/Mascot'
 import { LoadError } from '@/components/LoadError'
 import { Link } from 'react-router'
 import type { FormEvent } from 'react'
@@ -236,7 +236,7 @@ export function FriendsPage() {
 
       {overview.friendCount === 0 ? (
         <Card className="flex flex-col items-center text-center">
-          <LiveMascot pose="laptop" idleClass="animate-float" greet="happy" className="h-32" wrapperClassName="mb-2" />
+          <Mascot pose="wave" className="mb-2 h-32" />
           <h2 className="text-lg font-bold">Mejor acompañado</h2>
           <p className="mt-1 text-muted">
             Cuando tengas amigos, aquí veréis quién suma más XP cada semana. Solo comparten nivel, XP y racha: tus

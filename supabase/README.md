@@ -1,5 +1,8 @@
 # Supabase
 
+> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+
+
 Todo lo del servidor: 25 migraciones y la Edge Function `send-reminders`.
 
 - `migrations/`: cambios de la base de datos en archivos SQL numerados. Se ejecutan **una vez cada uno y en orden**, pegándolos en el editor SQL de Supabase (SQL Editor → New query → Run):

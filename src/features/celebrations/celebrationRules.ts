@@ -115,7 +115,9 @@ export function levelSteps(from: number, to: number): number[] {
  */
 export function levelChange(seen: number | null, level: number): { celebrate: { from: number; to: number } | null; store: number } {
   if (!Number.isFinite(level) || level < 1) return { celebrate: null, store: seen ?? 1 }
-  if (seen === null || level <= seen) return { celebrate: null, store: level }
+  if (seen === null) return { celebrate: null, store: level }
+  // Se guarda el MÁXIMO visto: si bajas de nivel (desmarcas un hábito) y vuelves a subir, no se celebra otra vez
+  if (level <= seen) return { celebrate: null, store: seen }
   return { celebrate: { from: seen, to: level }, store: level }
 }
 
@@ -128,4 +130,9 @@ export function splitBar(mine: number, theirs: number, target: number): { mine: 
   if (a + b === 0) return { mine: 0, theirs: 0 }
   const mineShare = (a / (a + b)) * total
   return { mine: Math.round(mineShare * 10) / 10, theirs: Math.round((total - mineShare) * 10) / 10 }
+}
+
+/** ¿Se celebra hoy el "día completo"? Solo una vez por fecha (aunque desmarques y vuelvas a marcar). */
+export function dayAlreadyCelebrated(stored: string | null, date: string): boolean {
+  return stored === date
 }

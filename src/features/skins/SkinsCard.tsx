@@ -15,7 +15,7 @@ function TicketIcon({ className = 'h-5 w-5' }: { className?: string }) {
   )
 }
 
-// Skins del panda: tickets (1 cada 7 días cumplidos), cápsula misteriosa y tu colección.
+// Skins de colección: tickets (1 cada 7 días cumplidos), cápsula misteriosa y tu colección.
 // Solo se ven las skins que ya has conseguido: el resto es una sorpresa.
 export function SkinsCard() {
   const skins = useMySkins()
@@ -34,7 +34,7 @@ export function SkinsCard() {
         <div className="min-w-0">
           <h2 className="flex items-center gap-2 text-lg font-bold">
             <TicketIcon className="h-5 w-5 text-brand-ink" />
-            Skins del panda
+            Skins de colección
           </h2>
           <p className="mt-1 text-sm text-muted">Cada 7 días cumplidos ganas un ticket para una cápsula sorpresa.</p>
         </div>
@@ -101,7 +101,7 @@ export function SkinsCard() {
               )
             })}
           </ul>
-          <p className="mt-3 text-xs text-muted">La skin que elijas acompaña a tu panda en toda la app. Toca otra vez para quitarla.</p>
+          <p className="mt-3 text-xs text-muted">Colección clásica. De momento las skins no cambian el aspecto de Xeno.</p>
         </>
       )}
 

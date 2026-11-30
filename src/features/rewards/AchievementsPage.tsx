@@ -51,7 +51,7 @@ export function AchievementsPage() {
     <div className="stagger space-y-6">
       <PageHeader title="Logros" subtitle="Consigue recompensas y luce tu progreso" />
 
-      {/* Skins del panda: tickets y cápsula misteriosa */}
+      {/* Skins de colección: tickets y cápsula misteriosa */}
       <SkinsCard />
 
       {/* Resumen + cómo te ven tus amigos */}
@@ -81,7 +81,7 @@ export function AchievementsPage() {
             ))}
           </div>
         </div>
-        <Mascot pose="star" className="hidden h-24 sm:block" />
+        <Mascot pose="trophy" className="hidden h-24 sm:block" />
       </Card>
 
       {next.length > 0 && (

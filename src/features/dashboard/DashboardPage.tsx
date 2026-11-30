@@ -7,8 +7,10 @@ import { Icon } from '@/components/Icon'
 import { LevelBar } from '@/components/LevelBar'
 import { Mascot } from '@/components/Mascot'
 import { LiveMascot } from '@/features/mascot/LiveMascot'
+import { dayAlreadyCelebrated } from '@/features/celebrations/celebrationRules'
 import { greetOnce } from '@/features/mascot/mascotBus'
-import { MOOD_ANIMATION, MOOD_POSE, mascotMood, reactionFor } from './mascotRules'
+import { MOOD_POSE, mascotMood, reactionFor } from './mascotRules'
+import type { XenoClip } from '@/features/mascot/xenoClips'
 import { easyStart, takeRecap, welcomeFor } from './homeRules'
 import { HomeChallenges } from '@/features/challenges/HomeChallenges'
 import { HomeTeam } from '@/features/team/HomeTeam'
@@ -46,6 +48,9 @@ import { addDays, getUserTimezone, greetingFor, localHour, weekStart } from '@/l
 import { useNow } from '@/lib/useNow'
 import { useToday } from '@/lib/useToday'
 
+// Reacciones probables en Inicio: se precargan cuando el navegador está libre (el resto, al usarse)
+const PRELOAD_HOME: XenoClip[] = ['jump', 'trophy']
+
 type View = 'today' | 'yesterday'
 
 export function DashboardPage() {
@@ -70,7 +75,7 @@ export function DashboardPage() {
 
   // "+20 XP" que vuela a la barra de nivel: la cantidad la dice el servidor en cada toque
   const celebrations = useCelebrations()
-  const [greet] = useState(greetOnce) // la mascota saluda al entrar, una vez por sesión
+  const [greet] = useState(greetOnce) // Xeno saluda al entrar, una vez por sesión
   const addProgress = useAddProgress(from, today, (xpDelta, change) => {
     if (xpDelta !== 0) {
       celebrations.xp(xpDelta)
@@ -136,12 +141,20 @@ export function DashboardPage() {
     if (!ready) return
     const last = lastDay.current
     if (last && last.date === date && !last.allDone && allDone) {
-      celebrations.celebrate({ kind: 'day', done: summary.done, total: summary.total })
+      // Una vez por día y dispositivo: desmarcar y volver a marcar no repite la celebración
+      let stored: string | null = null
+      try {
+        stored = localStorage.getItem('pg-day-celebrated')
+        localStorage.setItem('pg-day-celebrated', date)
+      } catch {
+        // sin almacenamiento: se celebra como antes
+      }
+      if (!dayAlreadyCelebrated(stored, date)) celebrations.celebrate({ kind: 'day', done: summary.done, total: summary.total })
     }
     lastDay.current = { date, allDone }
   }, [ready, date, allDone])
 
-  // El panda reacciona al momento cada vez que completas un hábito de hoy (unos segundos)
+  // Xeno reacciona al momento cada vez que completas un hábito de hoy (unos segundos)
   const todayDone = useMemo(
     () => (habits.data ? summarizeDay(buildDayItems(habits.data, logs.data ?? [], today)) : null),
     [habits.data, logs.data, today],
@@ -329,7 +342,7 @@ export function DashboardPage() {
         {/* Bienvenida al volver tras unos días: cálida y sin reproches (se cierra y no vuelve hoy) */}
         {welcome && (
           <Card className="animate-pop-in flex items-center gap-3">
-            <Mascot pose="default" className="animate-hop h-16 shrink-0" />
+            <Mascot pose="wave" className="h-16 shrink-0" />
             <div className="min-w-0 flex-1">
               <p className="font-bold">{welcome.title}</p>
               <p className="text-sm text-muted">{welcome.text}</p>
@@ -370,7 +383,7 @@ export function DashboardPage() {
 
         {!hasHabits ? (
           <Card className="flex flex-col items-center text-center">
-            <LiveMascot pose="gym" greet="encourage" className="h-32" wrapperClassName="mb-2" />
+            <LiveMascot pose="wave" className="h-32" wrapperClassName="mb-2" />
             <h2 className="text-lg font-bold">Aún no tienes hábitos</h2>
             <p className="mt-1 text-muted">Crea el primero y empieza tu racha.</p>
             <Link
@@ -383,7 +396,7 @@ export function DashboardPage() {
           </Card>
         ) : (
           <>
-            {/* TU DÍA: progreso, XP de hoy, racha y nivel en una sola tarjeta, con el panda */}
+            {/* TU DÍA: progreso, XP de hoy, racha y nivel en una sola tarjeta, con Xeno */}
             <Card className="relative overflow-hidden">
               <div className="flex items-center gap-4">
                 <ProgressRing value={summary.percent} size={104} stroke={10} tone={allDone ? 'good' : 'brand'}>
@@ -396,12 +409,13 @@ export function DashboardPage() {
                     {isToday ? (reaction?.text ?? mascot.text) : message.text}
                   </p>
                 </div>
+                {/* Xeno: saluda al entrar y reacciona a tus hábitos (precarga el salto y el trofeo, lo probable aquí) */}
                 <LiveMascot
-                  greet={greet}
+                  play={greet}
+                  preload={PRELOAD_HOME}
                   pose={MOOD_POSE[mascot.mood]}
-                  idleClass={MOOD_ANIMATION[mascot.mood]}
-                  className="h-20 max-w-[110px] object-contain"
-                  wrapperClassName="hidden shrink-0 min-[400px]:block"
+                  className="h-16 min-[400px]:h-20"
+                  wrapperClassName="shrink-0"
                 />
               </div>
 

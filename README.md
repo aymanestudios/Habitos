@@ -5,14 +5,14 @@ App web de hábitos con XP, rachas y amigos. Se instalará como PWA, pensada pri
 **Estado: lista para beta privada (5-8 personas).** Publicada en https://habitosandatomicos.onrender.com (Render, sitio estático) con Supabase como servidor.
 
 Qué hay:
-- **Cuenta:** registro, login, recuperar contraseña (`/nueva-contrasena`) y tutorial de bienvenida con el panda (una sola vez). Ver `docs/BIENVENIDA.md`.
+- **Cuenta:** registro, login, recuperar contraseña (`/nueva-contrasena`) y tutorial de bienvenida con Xeno (una sola vez). Ver `docs/BIENVENIDA.md`.
 - **Hábitos:** diarios, ciertos días, X veces por semana o total semanal; con meta de número, dificultad, categoría y privacidad ("Solo yo" / "Mis amigos"). Un hábito hecho queda cerrado ese día. Recordatorios con repetición.
 - **XP, niveles y rachas:** calculados en el servidor (`docs/XP-Y-RACHAS.md`), con congelaciones y bonus de día completo.
 - **Amigos:** código de amigo, solicitudes, ranking semanal, actividad con reacciones, perfil de amigo con privacidad, fotos de progreso (`docs/FOTOS.md`).
 - **Rachas compartidas** con fuego que evoluciona (`docs/FUEGO.md`) y **retos en equipo**: dos amigos suman km, páginas, minutos… hasta una meta común (`docs/RETOS.md`).
-- **Celebraciones** con cola (XP que vuela a la barra, subida de nivel, logros, reto cumplido) (`docs/CELEBRACIONES.md`) y **"Tu día"**, el resumen animado del día anterior con el panda (`docs/TU-DIA.md`).
-- **Mascota reactiva**: estados (feliz, emocionada, celebra, nivel, logro, equipo) que reaccionan a XP y celebraciones (`docs/ANIMACIONES.md`).
-- **Logros:** 31 recompensas cosméticas (`docs/RECOMPENSAS.md`) y **skins del panda** con cápsula sorpresa cada 7 días cumplidos (`docs/SKINS.md`).
+- **Celebraciones** con cola (XP que vuela a la barra, subida de nivel, logros, reto cumplido) (`docs/CELEBRACIONES.md`) y **"Tu día"**, el resumen animado del día anterior con Xeno (`docs/TU-DIA.md`).
+- **Xeno**, la mascota: 9 animaciones oficiales, controlador con prioridades y catálogo de 40 animaciones (`docs/XENO.md`).
+- **Logros:** 31 recompensas cosméticas (`docs/RECOMPENSAS.md`) y **skins de colección** (dibujadas sobre el antiguo panda; ver `docs/XENO.md`) con cápsula sorpresa cada 7 días cumplidos (`docs/SKINS.md`).
 - **Avisos al móvil** (recordatorios, toques, racha en peligro, retos, buenos días): `docs/AVISOS.md`.
 - **PWA instalable** con modo oscuro (`docs/PWA.md`).
 
@@ -85,7 +85,7 @@ src/
 │   ├── streaks/     # rachas compartidas (fuego)
 │   ├── posts/       # fotos de progreso
 │   ├── rewards/     # pantalla Logros
-│   ├── skins/       # skins del panda y cápsulas
+│   ├── skins/       # skins de colección y cápsulas
 │   ├── onboarding/  # tutorial de bienvenida
 │   ├── profile/     # pantalla Perfil
 │   ├── stats/       # estadísticas
@@ -112,7 +112,7 @@ Con el botón de control de código fuente de VS Code (Commit y Sync). `.env.loc
 ## Documentación
 
 - [docs/AJUSTES.md](docs/AJUSTES.md): decisiones sobre XP, hábitos numéricos, frecuencias, RLS y zonas horarias.
-- [docs/BIENVENIDA.md](docs/BIENVENIDA.md): tutorial de bienvenida con el panda (una sola vez) e icono de la app.
+- [docs/BIENVENIDA.md](docs/BIENVENIDA.md): tutorial de bienvenida con Xeno (una sola vez) e icono de la app.
 - [docs/DISENO.md](docs/DISENO.md): identidad visual y navegación.
 - [docs/COPIAS-SEGURIDAD.md](docs/COPIAS-SEGURIDAD.md): copias completas (base de datos, cuentas y fotos) y cómo restaurar.
 - [docs/BETA.md](docs/BETA.md): lista de comprobación antes de la beta privada.

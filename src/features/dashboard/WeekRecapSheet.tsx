@@ -6,7 +6,7 @@ import type { Category } from '@/features/habits/habitRules'
 import { recapMessage, recapPose, weekRange } from './homeRules'
 import type { WeekRecap } from './homeRules'
 
-// Resumen semanal presentado por el panda: breve y visual. Solo cifras reales.
+// Resumen semanal presentado por Xeno: breve y visual. Solo cifras reales.
 export function WeekRecapSheet({ recap, open, onClose }: { recap: WeekRecap | null; open: boolean; onClose: () => void }) {
   if (!recap) return null
   const tiles = [

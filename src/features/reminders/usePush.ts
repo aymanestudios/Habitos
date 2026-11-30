@@ -118,7 +118,7 @@ export function usePush() {
     const registration = await navigator.serviceWorker.ready
     await registration.showNotification('Progress&Go', {
       body: '¡Así te llegarán los recordatorios!',
-      icon: '/icon-192.png',
+      icon: '/icons/xeno-192.png',
       data: { url: '/habitos/recordatorios' },
     })
   }

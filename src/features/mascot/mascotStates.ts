@@ -1,53 +1,82 @@
-// Estados de la mascota y cómo reacciona a lo que pasa en la app. TypeScript puro (se puede probar suelto).
+// Estados de Xeno y a qué evento real responde cada uno. TypeScript puro (se prueba suelto).
 //
-// La mascota son 6 poses en imagen (public/mascota/*.webp), sin capas editables. Por eso cada estado es
-// "una pose + un movimiento" (solo transform): nada de Rive hasta tener la mascota dibujada por partes
-// (ver docs/ANIMACIONES.md). Si el día de mañana hay un .riv, solo cambia el componente LiveMascot.
+// Un estado = qué clip oficial reproduce, cuántas veces (vueltas) y con qué prioridad.
+// Las reacciones duran lo que dura el clip × vueltas y después Xeno vuelve SOLO a su reposo.
+// El catálogo de las 40 animaciones pedidas (y cuáles faltan) está en xenoAnimations.ts.
 
-import type { MascotPose } from '@/components/Mascot'
+import { CLIPS } from './xenoClips'
+import type { XenoClip } from './xenoClips'
 
 export type MascotState =
   | 'idle'
+  | 'sleepy'
   | 'happy'
   | 'excited'
-  | 'celebrate'
-  | 'sleepy'
+  | 'checklist'
+  | 'welcome'
   | 'encourage'
-  | 'levelUp'
+  | 'curious'
+  | 'teamProgress'
+  | 'celebrate'
+  | 'reward'
   | 'achievement'
+  | 'levelUp'
+  | 'bigLevel'
   | 'teamSuccess'
 
+/** 0 baja (reposo) · 1 media (hábitos, XP, mensajes) · 2 alta (objetivos, logros) · 3 máxima (nivel, retos, grandes celebraciones) */
+export type Priority = 0 | 1 | 2 | 3
+
 type Spec = {
-  pose: MascotPose
-  anim: string // clase completa (Tailwind) de src/styles/index.css
-  ms: number // cuánto dura la reacción; 0 = estado de reposo (no vuelve a ningún sitio)
-  priority: number // una reacción menos importante no interrumpe a otra más importante que está sonando
+  clip: XenoClip
+  loops: number // 0 = estado de reposo (en bucle mientras dure)
+  priority: Priority
+  motion?: string // movimiento CSS extra (solo transform) para los momentos grandes
 }
 
 export const MASCOT_STATES: Record<MascotState, Spec> = {
-  idle: { pose: 'default', anim: 'animate-breathe', ms: 0, priority: 0 },
-  sleepy: { pose: 'sleep', anim: 'animate-breathe', ms: 0, priority: 0 },
-  happy: { pose: 'gym', anim: 'mascot-happy', ms: 700, priority: 1 },
-  encourage: { pose: 'gym', anim: 'mascot-encourage', ms: 900, priority: 1 },
-  excited: { pose: 'cheer', anim: 'mascot-excited', ms: 1000, priority: 2 },
-  celebrate: { pose: 'cheer', anim: 'mascot-celebrate', ms: 1500, priority: 3 },
-  achievement: { pose: 'star', anim: 'mascot-achievement', ms: 1700, priority: 4 },
-  teamSuccess: { pose: 'cheer', anim: 'mascot-team', ms: 2400, priority: 5 },
-  levelUp: { pose: 'star', anim: 'mascot-levelup', ms: 2600, priority: 5 },
+  idle: { clip: 'idle', loops: 0, priority: 0 },
+  sleepy: { clip: 'sleep', loops: 0, priority: 0 },
+  curious: { clip: 'read', loops: 1, priority: 0 },
+  happy: { clip: 'jump', loops: 1, priority: 1 },
+  excited: { clip: 'jump', loops: 2, priority: 1 },
+  checklist: { clip: 'checklist', loops: 1, priority: 1 },
+  welcome: { clip: 'wave', loops: 1, priority: 1 },
+  encourage: { clip: 'calm', loops: 1, priority: 1 },
+  teamProgress: { clip: 'jump', loops: 1, priority: 1 },
+  celebrate: { clip: 'trophy', loops: 2, priority: 2 },
+  reward: { clip: 'magic', loops: 1, priority: 2, motion: 'mascot-pop' },
+  achievement: { clip: 'trophy', loops: 2, priority: 2, motion: 'mascot-pop' },
+  levelUp: { clip: 'magic', loops: 2, priority: 3, motion: 'mascot-pop' },
+  bigLevel: { clip: 'magic', loops: 3, priority: 3, motion: 'mascot-pop-big' },
+  teamSuccess: { clip: 'jump', loops: 3, priority: 3, motion: 'mascot-pop' },
 }
 
-/** Eventos visuales de la app (los avisan las pantallas / el sistema de celebraciones, nunca la mascota). */
+/** Cuánto dura la reacción (0 = reposo). */
+export function durationOf(state: MascotState): number {
+  const spec = MASCOT_STATES[state]
+  return spec.loops > 0 ? CLIPS[spec.clip].ms * spec.loops : 0
+}
+
+/** Eventos visuales de la app (los avisan el sistema de celebraciones y los vigilantes; nunca la mascota). */
 export type VisualEvent =
   | { type: 'XP_GAINED'; amount: number }
   | { type: 'DAILY_GOAL_COMPLETED' }
-  | { type: 'ACHIEVEMENT_UNLOCKED'; epic: boolean }
-  | { type: 'LEVEL_UP' }
+  | { type: 'REWARD_UNLOCKED'; special: boolean }
+  | { type: 'LEVEL_UP'; to: number }
+  | { type: 'TEAM_PROGRESS' }
   | { type: 'TEAM_CHALLENGE_COMPLETED' }
 
-// XP a partir del cual la mascota se emociona de verdad (un hábito normal da menos)
+// XP a partir del cual Xeno se emociona de verdad (un hábito normal da menos)
 export const EXCITED_XP = 25
+// Niveles "importantes": múltiplos de 5 (regla explícita: 5, 10, 15…)
+export const BIG_LEVEL_EVERY = 5
 
-/** Qué estado provoca cada evento. null = la mascota no reacciona (p. ej. XP negativo al desmarcar). */
+export function isBigLevel(level: number): boolean {
+  return Number.isInteger(level) && level > 0 && level % BIG_LEVEL_EVERY === 0
+}
+
+/** Qué estado provoca cada evento. null = Xeno no reacciona (p. ej. XP negativo al desmarcar). */
 export function stateForEvent(event: VisualEvent): MascotState | null {
   switch (event.type) {
     case 'XP_GAINED':
@@ -55,10 +84,12 @@ export function stateForEvent(event: VisualEvent): MascotState | null {
       return event.amount >= EXCITED_XP ? 'excited' : 'happy'
     case 'DAILY_GOAL_COMPLETED':
       return 'celebrate'
-    case 'ACHIEVEMENT_UNLOCKED':
-      return 'achievement'
+    case 'REWARD_UNLOCKED':
+      return event.special ? 'achievement' : 'reward'
     case 'LEVEL_UP':
-      return 'levelUp'
+      return isBigLevel(event.to) ? 'bigLevel' : 'levelUp'
+    case 'TEAM_PROGRESS':
+      return 'teamProgress'
     case 'TEAM_CHALLENGE_COMPLETED':
       return 'teamSuccess'
   }
@@ -68,12 +99,11 @@ export type Reaction = { state: MascotState; id: number; until: number }
 
 /**
  * ¿Se acepta una reacción nueva mientras suena otra?
- * - Una más importante interrumpe; una menos importante, no.
- * - La misma que ya está sonando no se repite (evita doble salto cuando llegan dos avisos del mismo toque).
- * - A igual importancia y distinta, la nueva sustituye.
+ * - Una más importante interrumpe; una menos importante, no (se descarta: es una reacción, no una celebración).
+ * - A igual importancia, la nueva sustituye (dos hábitos seguidos: dos saltos).
+ * Los duplicados de un MISMO evento se filtran antes, por su clave (ver mascotBus).
  */
 export function accepts(current: Reaction | null, incoming: MascotState, now: number): boolean {
   if (!current || now >= current.until) return true
-  if (current.state === incoming) return false
   return MASCOT_STATES[incoming].priority >= MASCOT_STATES[current.state].priority
 }

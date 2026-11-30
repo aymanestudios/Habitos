@@ -29,10 +29,10 @@ export function DayRecapInvite({ today }: { today: string }) {
 
   return (
     <div className="animate-pop-in relative flex items-center gap-3 overflow-hidden rounded-3xl border-2 border-brand bg-brand-soft p-3 pr-2">
-      <Mascot pose="default" className="animate-hop h-16 shrink-0" />
+      <Mascot pose="read" className="h-16 shrink-0" />
       <button type="button" onClick={() => setOpen(true)} className="min-w-0 flex-1 text-left">
         <span className="block font-extrabold text-brand-ink">Tu día de ayer está listo</span>
-        <span className="block text-sm text-ink/80">Un repaso rápido con el panda. Toca para verlo.</span>
+        <span className="block text-sm text-ink/80">Un repaso rápido con Xeno. Toca para verlo.</span>
       </button>
       <button
         type="button"

@@ -49,7 +49,7 @@ export function buildWeekRecap(raw: unknown): WeekRecap | null {
   }
 }
 
-/** Frase del panda con las cifras reales. Anima siempre, nunca culpabiliza. */
+/** Frase de Xeno con las cifras reales. Anima siempre, nunca culpabiliza. */
 export function recapMessage(recap: WeekRecap): string {
   const n = recap.current.completed
   if (n === 0) return 'La semana pasada fue tranquila. ¡Esta semana es una nueva oportunidad!'
@@ -61,13 +61,13 @@ export function recapMessage(recap: WeekRecap): string {
   return text
 }
 
-export type RecapPose = 'star' | 'cheer' | 'gym' | 'sleep'
+export type RecapPose = 'trophy' | 'jump' | 'checklist' | 'calm'
 
 export function recapPose(recap: WeekRecap): RecapPose {
-  if (recap.newRecord) return 'star'
-  if (recap.current.completed === 0) return 'sleep'
-  if ((recap.changePct ?? 0) > 0 || (recap.previous === null && recap.current.completed > 0)) return 'cheer'
-  return 'gym'
+  if (recap.newRecord) return 'trophy'
+  if (recap.current.completed === 0) return 'calm' // semana floja: Xeno anima, nunca riñe
+  if ((recap.changePct ?? 0) > 0 || (recap.previous === null && recap.current.completed > 0)) return 'jump'
+  return 'checklist'
 }
 
 const RANGE = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', timeZone: 'UTC' })

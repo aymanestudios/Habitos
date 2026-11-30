@@ -12,7 +12,7 @@ import { useCountUp } from '@/lib/useCountUp'
 import { closingFor, dayLabel, dayPercent, habitsLine, scenesFor, streakLine, teamLines } from './dayRecapRules'
 import type { DayRecap, SceneId } from './dayRecapRules'
 
-// Pequeña historia del día con el panda: 3-6 escenas cortas, todas con datos reales.
+// Pequeña historia del día con Xeno: 3-6 escenas cortas, todas con datos reales.
 // Se avanza tocando (derecha = siguiente, izquierda = anterior), con los botones o con las flechas.
 // "Saltar" la cierra en cualquier momento. No bloquea nada: es una capa que se quita al momento.
 
@@ -24,11 +24,11 @@ function Bubble({ children, delay = 0 }: { children: ReactNode; delay?: number }
   )
 }
 
-// El panda entra, reacciona a lo que cuenta la escena (una vez) y se queda flotando suave
-function Panda({ pose, react, className = 'h-36' }: { pose: MascotPose; react?: MascotState; className?: string }) {
+// Xeno entra, reacciona a lo que cuenta la escena (una vez) y se queda en su reposo
+function Xeno({ pose, react, className = 'h-36' }: { pose: MascotPose; react?: MascotState; className?: string }) {
   return (
     <div className="animate-cel-mascot">
-      <LiveMascot pose={pose} idleClass="ob-idle" greet={react} className={className} />
+      <LiveMascot pose={pose} play={react} className={className} />
     </div>
   )
 }
@@ -75,7 +75,7 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
   if (id === 'welcome') {
     return (
       <>
-        <Panda pose="default" react="happy" className="h-44" />
+        <Xeno pose="read" react="welcome" className="h-44" />
         <Bubble delay={0.35}>¡Vamos a ver qué tal te fue {dayLabel(recap.date, today)}!</Bubble>
       </>
     )
@@ -115,7 +115,7 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
     const levelUp = recap.levelAfter > recap.levelBefore
     return (
       <>
-        <Panda pose="star" react={levelUp ? 'levelUp' : recap.xp > 0 ? 'excited' : undefined} className="h-32" />
+        <Xeno pose="idle" react={levelUp ? 'levelUp' : recap.xp > 0 ? 'excited' : undefined} className="h-32" />
         <div ref={spot} className="animate-cel-reveal rounded-[28px] bg-accent px-8 py-4 text-5xl font-black text-[#3b2a06] shadow-xl">
           <CountUp to={recap.xp} prefix="+" /> XP
         </div>
@@ -142,7 +142,7 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
     return (
       <>
         <div ref={spot}>
-          <Panda pose="cheer" react={recap.team.some((t) => t.completed) ? 'teamSuccess' : 'encourage'} className="h-36" />
+          <Xeno pose="idle" react={recap.team.some((t) => t.completed) ? 'teamSuccess' : 'teamProgress'} className="h-36" />
         </div>
         <div className="space-y-2">
           {teamLines(recap).map((line, i) => (
@@ -156,7 +156,7 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
   const closing = closingFor(recap)
   return (
     <>
-      <Panda pose={closing.pose} react={closing.pose === 'sleep' ? 'encourage' : 'celebrate'} className="h-40" />
+      <Xeno pose={closing.pose} react={closing.pose === 'calm' ? 'encourage' : closing.pose === 'checklist' ? undefined : 'celebrate'} className="h-40" />
       <div className="animate-cel-up text-center" style={{ animationDelay: '0.3s' }}>
         <h2 className="text-2xl font-black">{closing.title}</h2>
         <p className="mx-auto mt-2 max-w-[18rem] text-[15px] font-semibold text-muted">{closing.text}</p>

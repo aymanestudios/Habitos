@@ -1,3 +1,5 @@
+> **Actualización:** la mascota ahora es **Xeno** (ver `docs/XENO.md`). Lo de abajo sobre el panda y sus movimientos CSS queda como historial.
+
 # Animaciones y mascota reactiva
 
 ## Qué hay (auditoría)
@@ -38,3 +40,33 @@ Eventos: no se repiten al refrescar porque solo se emiten cuando el servidor con
 - **Rive**: necesita la mascota dibujada por partes y el `.riv` hecho en el editor de Rive. No se puede generar de forma fiable desde aquí.
 - **Motion for React**: este entorno no tiene red para instalar paquetes. Los muelles CSS cubren lo necesario sin añadir peso.
 - **Build real y prueba en móvil**: hay que comprobarlos tras `npm run build` en tu PC.
+
+## Tercera tanda: calidad y "que no se repita"
+Arreglos:
+- **La mascota parpadeaba al reaccionar**: la imagen se volvía a montar (y a hacer el fundido) en cada reacción. Ahora tiene dos capas (reposo fuera, reacción dentro) y la reacción se reinicia sin tocar la imagen. Las poses se precargan cuando el navegador está libre, así el cambio de pose es instantáneo.
+- **Subir de nivel se celebraba otra vez** si desmarcabas un hábito, bajabas de nivel y volvías a marcar: ahora se guarda el nivel más alto visto (`levelChange`).
+- **"Día completo" se celebraba otra vez** al desmarcar y volver a marcar: ahora una vez por día y dispositivo (`pg-day-celebrated`).
+- Las reacciones del bus no se reproducen en mascotas fuera de pantalla.
+
+Movimientos: preparación (se agacha), subida que frena, caída que acelera, aplastamiento al aterrizar y rebote final; al acabar, un pequeño "asentarse" de 0,32 s para volver al reposo sin corte.
+
+Probado en Chrome (sin conexión a Supabase, con la mascota real): XP negativo no reacciona; la misma reacción no se duplica; subir de nivel interrumpe a una menor y una menor no interrumpe a subir de nivel; la imagen es la misma antes, durante y después; la mascota fuera de pantalla no reacciona y su bucle está en pausa; vuelve al reposo con su pose. Fotogramas de los 7 movimientos revisados.
+
+## Lista de comprobación visual (en el navegador o el móvil)
+| Qué hacer | Qué deberías ver |
+| --- | --- |
+| Abrir la app (pestaña nueva) | La mascota de Inicio da un saltito de saludo una vez. Al volver a Inicio en la misma sesión, no. |
+| Marcar un hábito | La fila hace el barrido verde, sale "+XP" volando hacia la barra, la barra se llena y la mascota salta (pose de gimnasio) y vuelve a su pose. |
+| Marcar dos hábitos seguidos | Dos saltos, sin parpadeo de la imagen. |
+| Desmarcar un hábito | Sale "−XP"; la mascota NO salta. |
+| Ganar 25 XP o más de golpe (p. ej. reto) | Salto doble más emocionado. |
+| Completar el último hábito del día | Tarjeta de día completo + la mascota celebra. Desmarcar y volver a marcar: no se repite. |
+| Subir de nivel | Fondo oscurecido, número que cambia, mascota que aparece y salta dos veces. Desmarcar y volver a marcar: no se repite. |
+| Desbloquear un logro | Celebración del logro (más grande si es épico/legendario). Recargar: no se repite. |
+| Completar un reto en equipo | Celebración con los dos avatares y la mascota de equipo. |
+| Aportar a un reto en equipo | La barra crece con rebote y los puntos del 25/50/75 % se encienden al pasarlos. |
+| Abrir "Tu día" (Inicio, al día siguiente) | El panda reacciona en cada escena; "Saltar" cierra al momento. |
+| Pantallas vacías (Hábitos sin hábitos, Amigos sin amigos, Estadísticas) | La mascota se mueve un poco al aparecer y luego respira. |
+| Pulsar un botón verde | Se hunde y rebota al soltar. |
+| Activar "Reducir movimiento" (iPhone: Ajustes › Accesibilidad › Movimiento) | Nada salta ni rebota; solo cambian las poses y aparecen los textos. |
+| Modo oscuro | Todo lo anterior se ve igual de bien. |

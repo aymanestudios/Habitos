@@ -1,5 +1,8 @@
 # "Tu día en Progress&Go" (0027, src/features/dayRecap)
 
+> **Nota (Xeno):** la mascota ya no es el panda rojo, ahora es **Xeno**. Recursos, iconos y animaciones en `docs/XENO.md`. Donde abajo dice "panda", léase Xeno (salvo en las skins de colección, que siguen siendo dibujos del panda).
+
+
 Resumen animado de un día que **ya ha terminado** en tu zona horaria, protagonizado por el panda.
 
 ## Cuándo sale

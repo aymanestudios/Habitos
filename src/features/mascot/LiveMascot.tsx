@@ -34,6 +34,7 @@ export function LiveMascot({ pose = 'idle', play, className = 'h-20', wrapperCla
   const reduce = useReducedMotion()
   const [playing, setPlaying] = useState<Playing | null>(null)
   const [settling, setSettling] = useState(false)
+  const [leaving, setLeaving] = useState(false)
   const token = useRef(0)
   const endTimer = useRef<number | undefined>(undefined)
   const liveUrl = useRef<string | null>(null)
@@ -78,16 +79,23 @@ export function LiveMascot({ pose = 'idle', play, className = 'h-20', wrapperCla
       liveUrl.current = url
       if (previous) window.setTimeout(() => URL.revokeObjectURL(previous), 1000) // cuando la nueva ya se ve
       setSettling(false)
+      setLeaving(false)
       setPlaying({ state, url, token: mine })
       endTimer.current = window.setTimeout(() => {
         if (mine !== token.current) return
-        setPlaying(null)
-        setEntry(undefined)
-        const used = liveUrl.current
-        liveUrl.current = null
-        if (used) window.setTimeout(() => URL.revokeObjectURL(used), 1000) // memoria: se libera al acabar
-        setSettling(true)
-        window.setTimeout(() => setSettling(false), 320)
+        // Salida suave: la reacción se funde (180 ms) mientras debajo ya está el reposo
+        setLeaving(true)
+        window.setTimeout(() => {
+          if (mine !== token.current) return
+          setLeaving(false)
+          setPlaying(null)
+          setEntry(undefined)
+          const used = liveUrl.current
+          liveUrl.current = null
+          if (used) window.setTimeout(() => URL.revokeObjectURL(used), 1000) // memoria: se libera al acabar
+          setSettling(true)
+          window.setTimeout(() => setSettling(false), 320)
+        }, 180)
       }, reduce ? Math.min(ms, 1200) : ms)
     }
 
@@ -109,11 +117,15 @@ export function LiveMascot({ pose = 'idle', play, className = 'h-20', wrapperCla
 
   return (
     <div ref={box} className={`${visible ? '' : 'mascot-paused'} ${wrapperClassName}`}>
-      <div className={`relative inline-block origin-bottom align-bottom ${settling && !reduce ? 'mascot-settle' : ''}`}>
-        <Mascot pose={pose} still={!!playing} className={`${className} ${playing ? 'invisible' : ''}`} />
+      <div className={`relative inline-block origin-bottom align-bottom ${visible ? 'xeno-alive' : ''}`}>
+       <div className={`relative origin-bottom ${settling && !reduce ? 'mascot-settle' : ''}`}>
+        <Mascot pose={pose} float={false} still={!!playing && !leaving} className={`${className} ${playing && !leaving ? 'invisible' : ''}`} />
         {playing && spec && (
           // key: cada reacción es una capa nueva (su movimiento empieza de cero); la de reposo no se toca
-          <div key={playing.token} className={`absolute inset-0 origin-bottom ${spec.motion && !reduce ? spec.motion : ''}`}>
+          <div
+            key={playing.token}
+            className={`xeno-layer absolute inset-0 origin-bottom ${leaving ? 'opacity-0' : ''} ${spec.motion && !reduce ? spec.motion : ''}`}
+          >
             <img
               src={playing.url ?? CLIPS[spec.clip].still}
               alt=""
@@ -123,6 +135,7 @@ export function LiveMascot({ pose = 'idle', play, className = 'h-20', wrapperCla
             />
           </div>
         )}
+       </div>
       </div>
     </div>
   )

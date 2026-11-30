@@ -820,6 +820,17 @@
 @utility mascot-pop { animation: mascot-pop 1.4s both; }
 @utility mascot-pop-big { animation: mascot-pop-big 2.2s both; }
 @utility mascot-settle { animation: mascot-settle 0.32s ease-out both; }
+/* Xeno siempre vivo: flota y "respira" a 60 fps encima de su clip (los clips oficiales tienen 9 fotogramas;
+   este movimiento continuo y suave es lo que da la sensación de fluidez). Solo transform. */
+@keyframes xeno-alive {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-2.5%) scale(0.995, 1.01); }
+  50% { transform: translateY(-4%) scale(1, 1); }
+  75% { transform: translateY(-1.5%) scale(1.01, 0.99); }
+}
+.xeno-alive { animation: xeno-alive 3.2s ease-in-out infinite; transform-origin: 50% 100%; will-change: transform; }
+/* Cambio de reacción a reposo fundido (sin cortes) */
+.xeno-layer { transition: opacity 0.18s ease-out; }
 /* Fuera de pantalla no se gasta batería en bucles */
 .mascot-paused, .mascot-paused * { animation-play-state: paused !important; }
 

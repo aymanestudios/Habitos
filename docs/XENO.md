@@ -40,7 +40,7 @@ Rendimiento:
 - Nada se descarga al abrir la web: primero sale el fotograma estático y el animado solo si Xeno se ve.
 - Cada clip se descarga una vez y se queda en memoria. En Inicio se precargan, con el navegador libre, solo las reacciones probables (salto y trofeo).
 - Fuera de pantalla: sin animación ni reacciones.
-- En reposo, Xeno hace 2 vueltas y descansa quieto entre 5 y 12 s, para que no se repita sin parar.
+- **Siempre en movimiento**: el clip se repite sin pausas y encima Xeno flota y respira con un movimiento suave a 60 fps (`.xeno-alive`). Así se ve fluido aunque los clips oficiales solo tengan 9 fotogramas (5–8 por segundo). Las reacciones se funden (180 ms) al volver al reposo. (Si quieres pausas otra vez: `rounds` en `Mascot`.)
 - Con **reducir movimiento**: solo dibujos estáticos (la reacción cambia de dibujo un momento), sin rebotes ni descargas de clips.
 
 ### Estados del controlador
@@ -144,7 +144,7 @@ Propuesta segura: dibujar las 5 skins sobre Xeno y **reutilizar los mismos ident
 Probado aquí:
 - Conversión sin pérdida.
 - Reglas, prioridades, catálogo (40 filas coherentes) y existencia de todos los archivos.
-- Controlador en Chrome real con los clips: reposo; reacción sin hueco; XP negativo sin reacción; prioridad del nivel; clave repetida ignorada; Xeno fuera de pantalla quieto; descanso tras 2 vueltas; URLs liberadas; reducir movimiento.
+- Controlador en Chrome real con los clips: reposo; reacción sin hueco; XP negativo sin reacción; prioridad del nivel; clave repetida ignorada; Xeno fuera de pantalla quieto; movimiento continuo sin pausas; URLs liberadas; reducir movimiento.
 - Capturas en claro y oscuro de Inicio, pantallas vacías, nivel, logro épico, equipo, día completo y "Tu día".
 - Iconos en círculo, squircle y fondo oscuro.
 - Typecheck aproximado.

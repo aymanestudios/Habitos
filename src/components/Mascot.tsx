@@ -23,8 +23,10 @@ type Props = {
   pose?: MascotPose
   /** Solo el fotograma estático (p. ej. mientras otra capa reproduce una reacción encima). */
   still?: boolean
-  /** Vueltas seguidas antes de descansar (quieto) unos segundos. 0 = sin descanso. */
+  /** Vueltas seguidas antes de descansar (quieto) unos segundos. 0 = sin descanso (por defecto: siempre se mueve). */
   rounds?: number
+  /** Movimiento suave continuo (flotar/respirar a 60 fps) encima del clip. Por defecto, sí. */
+  float?: boolean
 }
 
 // Descanso entre tandas: varía para que no parezca un bucle mecánico
@@ -32,7 +34,7 @@ function restMs(): number {
   return 5000 + Math.round(Math.random() * 7000)
 }
 
-export function Mascot({ className = 'h-32', pose = 'idle', still = false, rounds = 2 }: Props) {
+export function Mascot({ className = 'h-32', pose = 'idle', still = false, rounds = 0, float = true }: Props) {
   const box = useRef<HTMLSpanElement>(null)
   const visible = useOnScreen(box)
   const reduce = useReducedMotion()
@@ -61,7 +63,7 @@ export function Mascot({ className = 'h-32', pose = 'idle', still = false, round
     <span
       ref={box}
       aria-hidden="true"
-      className={`relative inline-block select-none align-bottom ${className}`}
+      className={`relative inline-block select-none align-bottom ${float && visible ? 'xeno-alive' : ''} ${className}`}
       style={{ aspectRatio: `${CLIP_SIZE.width} / ${CLIP_SIZE.height}` }}
     >
       <img

@@ -1,8 +1,8 @@
-// Service worker de Progress&Go: hace que la app arranque rápido y que abra aunque no haya conexión.
+// Service worker de Xenow (antes Progress&Go): hace que la app arranque rápido y que abra aunque no haya conexión.
 // Regla de oro: NUNCA toca las llamadas a Supabase (otro dominio) ni nada que no sea GET.
 // Así los datos (hábitos, XP, sesión) siempre vienen del servidor y no se quedan "viejos".
 // Si cambias este archivo, sube el número de VERSION para limpiar la caché antigua.
-const VERSION = 'v6' // v6: biblioteca completa de Xeno (72 animaciones)
+const VERSION = 'v7' // v7: nueva marca Xenow
 const SHELL = `pg-shell-${VERSION}`
 const STATIC = `pg-static-${VERSION}`
 
@@ -76,7 +76,7 @@ self.addEventListener('push', (event) => {
     data = { body: event.data ? event.data.text() : '' }
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Progress&Go', {
+    self.registration.showNotification(data.title || 'Xenow', {
       body: data.body || 'Tienes un recordatorio.',
       icon: '/icons/xeno-192.png',
       badge: '/icons/xeno-192.png',

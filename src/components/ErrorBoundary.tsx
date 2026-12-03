@@ -14,7 +14,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     // Queda en la consola del navegador para poder revisarlo (no se envía a ningún sitio)
-    console.error('Progress&Go: error de pantalla', error, info.componentStack)
+    console.error('Xenow: error de pantalla', error, info.componentStack)
   }
 
   render() {

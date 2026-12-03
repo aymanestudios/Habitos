@@ -1,4 +1,6 @@
-# Progress&Go
+# Xenow
+
+**Tu progreso empieza hoy.** Mascota: **Xeno**. (Antes se llamaba Progress&Go; los nombres técnicos, como la URL, Supabase y las claves `pg-*`, no cambian.)
 
 App web de hábitos con XP, rachas y amigos. Se instalará como PWA, pensada primero para iPhone y adaptada a escritorio.
 

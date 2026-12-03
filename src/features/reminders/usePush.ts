@@ -116,7 +116,7 @@ export function usePush() {
   // Aviso de prueba local: comprueba que el dispositivo muestra avisos (no pasa por el servidor)
   async function test() {
     const registration = await navigator.serviceWorker.ready
-    await registration.showNotification('Progress&Go', {
+    await registration.showNotification('Xenow', {
       body: '¡Así te llegarán los recordatorios!',
       icon: '/icons/xeno-192.png',
       data: { url: '/habitos/recordatorios' },

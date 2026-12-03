@@ -1,4 +1,4 @@
-// Xeno, la mascota de Progress&Go (public/xeno). Decorativo: el texto de al lado ya lo dice todo (aria-hidden).
+// Xeno, la mascota de Xenow (public/xeno). Decorativo: el texto de al lado ya lo dice todo (aria-hidden).
 //
 // Cómo se pinta, para que sea rápido y nunca parpadee:
 //   1) Una caja cuadrada (el tamaño lo da `className`, p. ej. h-20). Cada clip se coloca dentro con sus datos

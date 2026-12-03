@@ -1,3 +1,5 @@
+> **Xenow**: estas plantillas ya usan el nombre nuevo. Hay que copiarlas a mano en Supabase (Authentication → Emails) y cambiar el nombre del remitente en el SMTP; este código no puede hacerlo.
+
 # Emails de la cuenta (confirmar y recuperar contraseña)
 
 ## Cómo funciona en la app
@@ -12,7 +14,7 @@ Sin SMTP, Supabase solo envía a los miembros del equipo del proyecto y muy poco
 1. Crea una cuenta gratis en un proveedor de correo (por ejemplo **Brevo**) y verifica el email remitente.
 2. Copia sus datos SMTP (servidor, puerto 587, usuario y clave). **La clave es secreta: ponla tú, no la compartas.**
 3. Supabase → Authentication → Emails → SMTP Settings → Enable custom SMTP:
-   remitente `Progress&Go <tu-correo>`, y los datos del paso 2. Guarda.
+   remitente `Xenow <tu-correo>`, y los datos del paso 2. Guarda.
 4. Authentication → Rate Limits: sube "emails por hora" a 30 (suficiente para la beta).
 5. Pega las plantillas de abajo (Emails → Templates) y activa en "Security" el aviso de **Password changed**.
 6. Prueba con un email que no sea el tuyo: registro, confirmación, recuperar contraseña. Mira en spam.
@@ -20,18 +22,18 @@ Sin SMTP, Supabase solo envía a los miembros del equipo del proyecto y muy poco
 ## Plantillas en español
 
 ### Confirm sign up
-Asunto: `Confirma tu cuenta de Progress&Go 🐾`
+Asunto: `Confirma tu cuenta de Xenow ✨`
 ```html
 <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#263b38">
   <h2>¡Hola! Ya casi estás 🐾</h2>
-  <p>Pulsa el botón para activar tu cuenta de <b>Progress&amp;Go</b>.</p>
+  <p>Pulsa el botón para activar tu cuenta de <b>Xenow</b>.</p>
   <p><a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#8adbd0;color:#173a36;padding:12px 20px;border-radius:12px;font-weight:bold;text-decoration:none">Activar mi cuenta</a></p>
   <p style="color:#5a6a65;font-size:13px">Si no te has registrado tú, ignora este email.</p>
 </div>
 ```
 
 ### Reset password
-Asunto: `Elige una contraseña nueva · Progress&Go`
+Asunto: `Elige una contraseña nueva · Xenow`
 ```html
 <div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#263b38">
   <h2>¿Contraseña olvidada? Sin problema</h2>
@@ -42,9 +44,9 @@ Asunto: `Elige una contraseña nueva · Progress&Go`
 ```
 
 ### Change email address
-Asunto: `Confirma tu nuevo email · Progress&Go`
+Asunto: `Confirma tu nuevo email · Xenow`
 ```html
-<p>Pulsa para confirmar el cambio de email de tu cuenta de Progress&amp;Go:</p>
+<p>Pulsa para confirmar el cambio de email de tu cuenta de Xenow:</p>
 <p><a href="{{ .ConfirmationURL }}">Confirmar el cambio</a></p>
 ```
 

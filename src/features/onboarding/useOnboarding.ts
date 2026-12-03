@@ -110,5 +110,7 @@ export function useOnboarding() {
   }, [userId, mark, queryClient])
 
   const auto = shouldShowTour(mark, status.isSuccess ? status.data : undefined)
-  return { open: Boolean(userId) && (auto || replay), replay, finish }
+  // ¿Ya hizo (o saltó) el tutorial alguna vez? undefined mientras no se sabe (para la presentación de Xenow)
+  const onboarded: boolean | undefined = mark !== null ? true : status.isSuccess ? typeof status.data === 'string' : undefined
+  return { open: Boolean(userId) && (auto || replay), replay, finish, onboarded }
 }

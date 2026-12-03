@@ -1,7 +1,7 @@
 {
-  "name": "Progress&Go",
-  "short_name": "Progress&Go",
-  "description": "Hábitos, XP y rachas con tus amigos",
+  "name": "Xenow",
+  "short_name": "Xenow",
+  "description": "Tu progreso empieza hoy. Hábitos, XP y rachas con tus amigos, junto a Xeno.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",

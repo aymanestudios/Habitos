@@ -23,6 +23,8 @@ type Props = {
   /** A qué reacciones del bus responde este Xeno (por defecto, a todas). Evita que dos Xeno de la misma
    *  pantalla reaccionen a la vez al mismo evento. */
   reacts?: MascotState[]
+  /** Flotar y respirar a 60 fps encima de sus clips (por defecto, sí). En el tutorial va sin flotar. */
+  float?: boolean
 }
 
 type Playing = { state: MascotState; clip: XenoClip; url: string | null; token: number }
@@ -47,7 +49,7 @@ if (typeof window !== 'undefined') {
 //    lo que dura su archivo × vueltas: nunca cambia de pose antes de tiempo ni desaparece;
 //  - no se muestra hasta estar decodificada (nunca hay un hueco en blanco), y al acabar se funde con el reposo;
 //  - fuera de pantalla no reacciona ni anima; con "reducir movimiento" solo cambia de dibujo (estático).
-export function LiveMascot({ pose = 'breathe', play, personality = [], className = 'h-20', wrapperClassName = '', preload, reacts }: Props) {
+export function LiveMascot({ pose = 'breathe', play, personality = [], className = 'h-20', wrapperClassName = '', preload, reacts, float = true }: Props) {
   const anyReaction = useMascotReaction()
   const reaction = anyReaction && (!reacts || reacts.includes(anyReaction.state)) ? anyReaction : null
   const box = useRef<HTMLDivElement>(null)
@@ -161,7 +163,7 @@ export function LiveMascot({ pose = 'breathe', play, personality = [], className
   return (
     <div ref={box} className={wrapperClassName}>
       {/* Flota y respira a 60 fps (reposo y reacciones juntos, así nunca hay saltos al cambiar) */}
-      <div className={`relative inline-block aspect-square align-bottom ${visible ? 'xeno-alive' : ''} ${className}`}>
+      <div className={`relative inline-block aspect-square align-bottom ${visible && float ? 'xeno-alive' : ''} ${className}`}>
         <Mascot pose={pose} float={false} still={covering} className={`h-full ${covering ? 'invisible' : ''}`} />
         {playing && spec && (
           // key: cada reacción es una capa nueva (su "pop" empieza de cero); la de reposo no se toca

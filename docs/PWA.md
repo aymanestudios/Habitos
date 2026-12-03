@@ -3,7 +3,7 @@
 > **Nota:** la mascota es **Xeno** (`docs/XENO.md`). Donde abajo dice "panda" o "skins", es historial: el panda y las skins ya no existen en la web.
 
 
-Progress&Go se puede instalar como una app, con su icono de panda y sin la barra del navegador.
+Xenow se puede instalar como una app, con el icono de Xeno y sin la barra del navegador. Quien ya la tenía instalada como "Progress&Go" verá el nombre nuevo al reinstalarla (iOS no cambia solo el nombre ni el icono de una app ya añadida).
 
 ## Qué hay
 - `public/manifest.webmanifest`: nombre, iconos, colores y modo "standalone".

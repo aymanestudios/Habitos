@@ -17,7 +17,7 @@ export function DayHistoryCard({ today }: { today: string }) {
     <Card className="flex items-center gap-4">
       <Mascot pose="read" className="hidden h-20 shrink-0 min-[400px]:block" />
       <div className="min-w-0 flex-1">
-        <h2 className="text-lg font-bold">Tu día en Progress&amp;Go</h2>
+        <h2 className="text-lg font-bold">Tu día en Xenow</h2>
         <p className="text-sm text-muted">Repasa con Xeno cómo te fue.</p>
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {days.map((day, i) => (

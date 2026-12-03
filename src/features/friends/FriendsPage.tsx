@@ -73,7 +73,7 @@ export function FriendsPage() {
   if (!friends.data) return <PageSkeleton />
 
   const overview = friends.data
-  const shareText = `Hazte mi amigo en Progress&Go. Mi código: ${prettyCode(overview.myCode)}`
+  const shareText = `Hazte mi amigo en Xenow. Mi código: ${prettyCode(overview.myCode)}`
 
   async function copyCode() {
     try {

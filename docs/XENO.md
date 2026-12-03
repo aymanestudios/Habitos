@@ -1,4 +1,4 @@
-# Xeno — la mascota de Progress&Go
+# Xeno, la mascota de Xenow
 
 Xeno acompaña al usuario por toda la app. Todo sale de los **GIF oficiales** (`Xeno_Animaciones_ProgressAndGo_2.zip`). No se ha dibujado, generado ni inventado nada.
 
@@ -91,7 +91,7 @@ Cuando Xeno está a la vista y en reposo, hace de vez en cuando un gesto de su l
 | Perfil | tarjeta "Tu compañero" con `breathe` | parpadear, mirar, saludar | — |
 | Recordatorios | cabecera `writeTasks`; vacío `sleep` | portátil, lista con lápiz | recordatorio hecho |
 | Login | `wave`; recién registrado `cheer` | — | — |
-| Tutorial | bienvenida `wave` · hábitos `checkMark` · XP `levelUp` · rachas `flameDance` · amigos `highFive` · logros `chestStar` · perfil `readLearn` · final `crown` | — | — |
+| Tutorial (bienvenida a Xenow) | un clip distinto por escena: ver `docs/BIENVENIDA.md` | — | demos de ejemplo |
 | Tu día | saludo `read`+`wave` · hábitos `showChecklist`/`checklistPencil` · XP `coin` (o `magic` + subida de nivel) · racha `flameStar` (récord) / `flameHug` / `flameRecover` · retos `highFive`/`challenge` · cierre `crown`/`jumpStars` (gran día), `thumbsUp` (normal), `flameRecover` + ánimo (flojo) | — | — |
 | Celebraciones | nivel `levelUp` (cada 5 niveles `crown`) · logro especial `trophyGet`, legendario `chestLegend` · reto `highFive` · día completo `checklistCrown`/`trophy` | — | — |
 | Errores | error de carga `clumsy` (el mensaje y el botón de reintentar siguen ahí); pantalla de error: fotograma de `clumsy` | — | — |

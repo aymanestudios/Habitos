@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation } from 'react-router'
 import { Card } from '@/components/Card'
 import { Mascot } from '@/components/Mascot'
 import { TextField } from '@/components/TextField'
-import { APP_NAME } from '@/lib/constants'
+import { Wordmark } from '@/components/Wordmark'
 import { isSupabaseConfigured } from '@/lib/env'
 import { useAuth } from './AuthProvider'
 import { supabase } from '@/lib/supabase'
@@ -130,8 +130,9 @@ export function LoginPage() {
         <div className="mb-8 flex flex-col items-center text-center">
           {/* Xeno saluda; recién registrado, se alegra (el formulario no espera al GIF: primero va un fotograma ligero) */}
           <Mascot pose={pendingEmail ? 'cheer' : 'wave'} className="mb-3 h-36" />
-          <h1 className="text-3xl font-bold tracking-tight">{APP_NAME}</h1>
-          <p className="mt-1 text-muted">Constancia en equipo</p>
+          <h1>
+            <Wordmark className="text-4xl" slogan />
+          </h1>
         </div>
 
         <Card>

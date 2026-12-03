@@ -1,4 +1,4 @@
-# "Tu día en Progress&Go" (0027, src/features/dayRecap)
+# "Tu día en Xenow" (0027, src/features/dayRecap)
 
 > **Nota:** la mascota es **Xeno** (`docs/XENO.md`). Donde abajo dice "panda" o "skins", es historial: el panda y las skins ya no existen en la web.
 

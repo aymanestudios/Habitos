@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { PageSkeleton } from '@/components/Skeleton'
 import { Icon } from '@/components/Icon'
 import { CelebrationProvider } from '@/features/celebrations/CelebrationProvider'
-import { APP_NAME } from '@/lib/constants'
+import { Wordmark } from '@/components/Wordmark'
 import { navItems } from './navigation'
 import { useSwipeTabs } from './useSwipeTabs'
 import type { NavItem } from './navigation'
@@ -70,7 +70,7 @@ export function AppLayout() {
             height={40}
             className="h-10 w-10 rounded-2xl"
           />
-          <span className="text-xl font-bold tracking-tight">{APP_NAME}</span>
+          <Wordmark className="text-xl" />
         </div>
 
         <nav className="flex flex-col gap-1" aria-label="Principal">

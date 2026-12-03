@@ -3,7 +3,7 @@
 > **Nota:** la mascota es **Xeno** (`docs/XENO.md`). Donde abajo dice "panda" o "skins", es historial: el panda y las skins ya no existen en la web.
 
 
-Nombre: **Progress&Go** (se cambia en `src/lib/constants.ts` y en `index.html`).
+Nombre: **Xenow** (antes Progress&Go). Eslogan: "Tu progreso empieza hoy." Se cambia en `src/lib/constants.ts`, `index.html`, `public/manifest.webmanifest` y `public/sw.js`. Logotipo tipográfico: `src/components/Wordmark.tsx` ("Xeno" + "w" en turquesa).
 
 Objetivo: moderna, premium, minimalista y juvenil. Transmite **productividad, progreso y motivación**, sin parecerse a Notion ni a Duolingo.
 

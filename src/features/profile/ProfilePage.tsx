@@ -171,7 +171,7 @@ export function ProfilePage() {
         className="mx-auto flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-muted transition-colors hover:bg-surface-2 hover:text-ink"
       >
         <img src="/icons/xeno-favicon-64.png" alt="" aria-hidden="true" width={18} height={18} className="h-[18px] w-[18px] rounded-[5px]" />
-        Ver tutorial de bienvenida
+        Ver la bienvenida a Xenow
       </button>
     </div>
   )

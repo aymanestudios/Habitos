@@ -40,7 +40,7 @@ export const STATUS_TEXT: Record<PushStatus, string> = {
   'not-configured': 'Los avisos se están preparando en el servidor. Vuelve a abrir esta pantalla en un par de minutos.',
   dev: 'En modo desarrollo (npm run dev) los avisos no funcionan. Pruébalos en la web publicada.',
   denied:
-    'Bloqueaste los avisos para esta web. Actívalos en los ajustes del navegador (o del iPhone: Ajustes → Notificaciones → Progress&Go).',
+    'Bloqueaste los avisos para esta web. Actívalos en los ajustes del navegador (o del iPhone: Ajustes → Notificaciones → Xenow).',
   off: 'Recibe un aviso en este dispositivo cuando llegue la hora de un recordatorio, aunque la app esté cerrada.',
   on: 'Activados en este dispositivo. Te avisaremos a la hora de cada recordatorio.',
 }

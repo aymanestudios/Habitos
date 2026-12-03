@@ -1,4 +1,4 @@
-// "Tu día en Progress&Go": qué escenas se enseñan y con qué frases. Solo datos reales (get_day_recap, 0027).
+// "Tu día en Xenow": qué escenas se enseñan y con qué frases. Solo datos reales (get_day_recap, 0027).
 // Sin datos de algo → esa escena no sale (nunca se inventa ni se enseña una escena vacía).
 
 export type DayRecapTeam = { label: string; unit: string; partner: string; mineDay: number; completed: boolean }

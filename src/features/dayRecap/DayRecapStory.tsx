@@ -220,7 +220,7 @@ export function DayRecapStory({ recap, today, onClose }: { recap: DayRecap; toda
       ref={box}
       role="dialog"
       aria-modal="true"
-      aria-label="Tu día en Progress&Go"
+      aria-label="Tu día en Xenow"
       tabIndex={-1}
       className="animate-fade fixed inset-0 z-[70] flex flex-col bg-bg outline-none"
     >

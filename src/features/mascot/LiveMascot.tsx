@@ -114,7 +114,7 @@ export function LiveMascot({ pose = 'breathe', play, personality = [], className
 
     const finish = () => {
       if (mine !== token.current) return
-      setLeaving(true) // se funde (180 ms) con el reposo, que ya está debajo
+      setLeaving(true) // se funde (220 ms) con el reposo, que ya está debajo
       window.setTimeout(() => {
         if (mine !== token.current) return
         setLeaving(false)
@@ -124,7 +124,7 @@ export function LiveMascot({ pose = 'breathe', play, personality = [], className
         const used = liveUrl.current
         liveUrl.current = null
         if (used) window.setTimeout(() => URL.revokeObjectURL(used), 1000) // memoria: se libera al acabar
-      }, 180)
+      }, 220)
     }
 
     const start = (url: string | null) => {
@@ -160,14 +160,15 @@ export function LiveMascot({ pose = 'breathe', play, personality = [], className
 
   return (
     <div ref={box} className={wrapperClassName}>
-      <div className={`relative inline-block aspect-square align-bottom ${className}`}>
-        <Mascot pose={pose} still={covering} className={`h-full ${covering ? 'invisible' : ''}`} />
+      {/* Flota y respira a 60 fps (reposo y reacciones juntos, así nunca hay saltos al cambiar) */}
+      <div className={`relative inline-block aspect-square align-bottom ${visible ? 'xeno-alive' : ''} ${className}`}>
+        <Mascot pose={pose} float={false} still={covering} className={`h-full ${covering ? 'invisible' : ''}`} />
         {playing && spec && (
           // key: cada reacción es una capa nueva (su "pop" empieza de cero); la de reposo no se toca
           <span
             key={playing.token}
             aria-hidden="true"
-            className={`xeno-layer absolute inset-0 origin-bottom ${leaving ? 'opacity-0' : ''} ${spec.motion && !reduce ? spec.motion : ''}`}
+            className={`xeno-layer absolute inset-0 origin-bottom ${leaving ? 'opacity-0' : ''} ${reduce ? '' : spec.motion ?? 'xeno-in'}`}
           >
             <ClipImage clip={playing.clip} src={playing.url ?? CLIPS[playing.clip].still} />
           </span>

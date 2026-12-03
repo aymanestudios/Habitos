@@ -741,17 +741,28 @@
 @utility mascot-pop { animation: mascot-pop 1.4s both; }
 @utility mascot-pop-big { animation: mascot-pop-big 2.2s both; }
 @utility mascot-settle { animation: mascot-settle 0.32s ease-out both; }
-/* Xeno siempre vivo: flota y "respira" a 60 fps encima de su clip (los clips oficiales tienen 9 fotogramas;
-   este movimiento continuo y suave es lo que da la sensación de fluidez). Solo transform. */
+/* Xeno siempre vivo: flota y "respira" a 60 fps encima de su clip. Los clips oficiales tienen ≈9 fotogramas
+   por segundo; este movimiento continuo y suave (solo transform) es lo que da la sensación de fluidez. */
 @keyframes xeno-alive {
   0%, 100% { transform: translateY(0) scale(1, 1); }
-  25% { transform: translateY(-2.5%) scale(0.995, 1.01); }
+  30% { transform: translateY(-3%) scale(0.99, 1.015); }
   50% { transform: translateY(-4%) scale(1, 1); }
-  75% { transform: translateY(-1.5%) scale(1.01, 0.99); }
+  80% { transform: translateY(-1%) scale(1.012, 0.988); }
 }
-.xeno-alive { animation: xeno-alive 3.2s ease-in-out infinite; transform-origin: 50% 100%; will-change: transform; }
+.xeno-alive { animation: xeno-alive 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; transform-origin: 50% 100%; will-change: transform; }
+/* Entrada de cada reacción: fundido + pequeño rebote (en vez de cambiar de golpe) */
+@keyframes xeno-in {
+  0% { opacity: 0; transform: scale(0.94, 1.04); }
+  45% { opacity: 1; transform: scale(1.04, 0.96); }
+  75% { transform: scale(0.99, 1.01); }
+  100% { opacity: 1; transform: scale(1, 1); }
+}
+.xeno-in { animation: xeno-in 0.32s ease-out both; }
 /* Cambio de reacción a reposo fundido (sin cortes) */
-.xeno-layer { transition: opacity 0.18s ease-out; }
+.xeno-layer { transition: opacity 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .xeno-alive, .xeno-in { animation: none !important; }
+}
 
 /* ===== MUELLES (springs) sin librerías: curvas linear() que rebotan como un muelle =====
    Navegadores sin linear() usan la curva de respaldo (ease-out con rebote suave). */

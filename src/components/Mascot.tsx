@@ -21,7 +21,8 @@ type Props = {
   pose?: MascotPose
   /** Solo el fotograma estático (p. ej. mientras otra capa reproduce una reacción encima). */
   still?: boolean
-  /** Movimiento suave continuo (flotar) encima del clip. Por defecto, no: los clips oficiales ya se mueven. */
+  /** Movimiento suave continuo (flotar y respirar a 60 fps) encima del clip: los clips oficiales tienen pocos
+   *  fotogramas (≈9 por segundo) y esto es lo que da la sensación de fluidez. Por defecto, sí. */
   float?: boolean
 }
 
@@ -41,7 +42,7 @@ export function ClipImage({ clip, src, hidden = false, onLoad }: { clip: XenoCli
   )
 }
 
-export function Mascot({ className = 'h-32', pose = 'breathe', still = false, float = false }: Props) {
+export function Mascot({ className = 'h-32', pose = 'breathe', still = false, float = true }: Props) {
   const box = useRef<HTMLSpanElement>(null)
   const visible = useOnScreen(box)
   const reduce = useReducedMotion()

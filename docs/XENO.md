@@ -26,7 +26,7 @@ En total hay **72 clips**. Algunos son variantes parecidas, pero distintas a la 
 | Carga | `clipLoader.ts` | Descarga cada clip una vez, la precarga discreta y una URL propia por reproducción |
 | Cabecera | `components/PageHeader.tsx` | `mascot={ pose, personality, reacts }`: Xeno compacto en cualquier página |
 
-**Duraciones**: cada reacción dura **exactamente** la suma de los tiempos de sus fotogramas × vueltas. Medido en Chrome: 1570 ms para un clip de 1560 ms. Así Xeno nunca cambia de pose antes de tiempo ni desaparece. Cada reproducción empieza en el fotograma 1, porque usa su propia URL `blob:` sobre el clip ya descargado (sin volver a la red). No se intenta pausar ni reiniciar el WebP con APIs, porque los formatos animados en `<img>` no lo permiten de forma fiable. Al acabar, la reacción se funde en 180 ms con el reposo, que ya está debajo.
+**Duraciones**: cada reacción dura **exactamente** la suma de los tiempos de sus fotogramas × vueltas. Medido en Chrome: 1570 ms para un clip de 1560 ms. Así Xeno nunca cambia de pose antes de tiempo ni desaparece. Cada reproducción empieza en el fotograma 1, porque usa su propia URL `blob:` sobre el clip ya descargado (sin volver a la red). No se intenta pausar ni reiniciar el WebP con APIs, porque los formatos animados en `<img>` no lo permiten de forma fiable. Entra con un fundido y un pequeño rebote, y al acabar se funde en 220 ms con el reposo, que ya está debajo.
 
 ## Prioridades
 | Nivel | Qué | Ejemplos |
@@ -105,7 +105,8 @@ En cada pantalla hay como mucho un Xeno grande, o uno compacto en la cabecera, y
 - Cada clip se descarga **una vez** y se reutiliza. Se precargan, con el navegador libre, solo las reacciones probables de cada pantalla (abajo).
 - Fuera de pantalla se quita el animado: el navegador deja de decodificar. Tampoco hay reacciones ni gestos.
 - Las URL de reproducción se liberan al acabar cada reacción, y no se acumulan reproductores ocultos: un Xeno = una imagen de reposo + como mucho una reacción.
-- Sin capas CSS que añadan movimiento: Xeno se mueve con sus propios clips. El "pop" de entrada de las grandes celebraciones es la única excepción.
+- **Fluidez**: los clips oficiales tienen 9–16 fotogramas (≈9 por segundo). Encima, Xeno flota y respira siempre a 60 fps (`.xeno-alive`, solo `transform`). Cada reacción entra con un fundido y un pequeño rebote (`.xeno-in`, 0,32 s) y sale fundiéndose en 0,22 s. Las grandes celebraciones llevan su "pop".
+- **Fotogramas intermedios generados: probado y descartado.** Calcular el movimiento entre fotogramas (flujo óptico) crea "fantasmas" (dos Xeno superpuestos), porque de un fotograma a otro el dibujo cambia demasiado. Eso deformaría su diseño. La fluidez de verdad requiere exportar los GIF con más fotogramas (24 por segundo o más); `scripts/xeno-build.py` los convierte igual.
 - Con **reducir movimiento**: solo fotogramas estáticos, sin descargas de clips.
 - El Service Worker sube a `v6`, así que se renuevan las cachés.
 

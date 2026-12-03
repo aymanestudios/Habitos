@@ -9,7 +9,7 @@ import { ProgressRing } from '@/components/ProgressRing'
 import { Flame } from '@/features/streaks/Flame'
 import { burstFrom } from '@/lib/confetti'
 import { useCountUp } from '@/lib/useCountUp'
-import { closingFor, dayLabel, dayPercent, habitsLine, scenesFor, streakLine, teamLines } from './dayRecapRules'
+import { closingFor, dayLabel, dayPercent, habitsLine, habitsPose, scenesFor, streakLine, streakPose, teamLines } from './dayRecapRules'
 import type { DayRecap, SceneId } from './dayRecapRules'
 
 // Pequeña historia del día con Xeno: 3-6 escenas cortas, todas con datos reales.
@@ -84,6 +84,7 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
   if (id === 'habits') {
     return (
       <>
+        <div className="flex items-end justify-center gap-2">
         <div ref={spot} className="animate-cel-reveal">
           {pct !== null ? (
             <ProgressRing value={ring} size={168} stroke={14} tone={pct === 100 ? 'good' : 'brand'}>
@@ -95,6 +96,9 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
           ) : (
             <span className="flex h-36 w-36 items-center justify-center rounded-full bg-good text-5xl font-black text-on-brand">{recap.completed}</span>
           )}
+        </div>
+          {/* Xeno con su lista (escena 2: hábitos) */}
+          <Xeno pose={habitsPose(pct, recap.completed)} className="h-20" />
         </div>
         <Bubble delay={0.3}>{habitsLine(recap)}</Bubble>
         {recap.habits.length > 0 && (
@@ -115,7 +119,7 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
     const levelUp = recap.levelAfter > recap.levelBefore
     return (
       <>
-        <Xeno pose="idle" react={levelUp ? 'levelUp' : recap.xp > 0 ? 'excited' : undefined} className="h-32" />
+        <Xeno pose={levelUp ? 'magic' : 'coin'} react={levelUp ? 'levelUp' : undefined} className="h-32" />
         <div ref={spot} className="animate-cel-reveal rounded-[28px] bg-accent px-8 py-4 text-5xl font-black text-[#3b2a06] shadow-xl">
           <CountUp to={recap.xp} prefix="+" /> XP
         </div>
@@ -130,8 +134,12 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
   if (id === 'streak') {
     return (
       <>
-        <div ref={spot} className="animate-cel-reveal relative">
-          <Flame days={recap.streak} size={150} moment={recap.newRecord ? 'evolve' : 'kept'} />
+        <div className="flex items-end justify-center gap-1">
+          <div ref={spot} className="animate-cel-reveal relative">
+            <Flame days={recap.streak} size={130} moment={recap.newRecord ? 'evolve' : 'kept'} />
+          </div>
+          {/* Xeno y su llama (escena 4: rachas y récords) */}
+          <Xeno pose={streakPose(recap)} className="h-24" />
         </div>
         <Bubble delay={0.3}>{streakLine(recap)}</Bubble>
       </>
@@ -142,7 +150,7 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
     return (
       <>
         <div ref={spot}>
-          <Xeno pose="idle" react={recap.team.some((t) => t.completed) ? 'teamSuccess' : 'teamProgress'} className="h-36" />
+          <Xeno pose={recap.team.some((t) => t.completed) ? 'highFive' : 'challenge'} react={recap.team.some((t) => t.completed) ? 'teamSuccess' : undefined} className="h-36" />
         </div>
         <div className="space-y-2">
           {teamLines(recap).map((line, i) => (
@@ -156,7 +164,8 @@ function Scene({ id, recap, today }: { id: SceneId; recap: DayRecap; today: stri
   const closing = closingFor(recap)
   return (
     <>
-      <Xeno pose={closing.pose} react={closing.pose === 'calm' ? 'encourage' : closing.pose === 'checklist' ? undefined : 'celebrate'} className="h-40" />
+      {/* Cierre: gran día → celebra; normal → pulgar arriba; flojo → reaviva su llama (nunca reproche) */}
+      <Xeno pose={closing.pose} react={closing.pose === 'crown' || closing.pose === 'jumpStars' ? 'celebrate' : closing.pose === 'flameRecover' ? 'encourage' : undefined} className="h-40" />
       <div className="animate-cel-up text-center" style={{ animationDelay: '0.3s' }}>
         <h2 className="text-2xl font-black">{closing.title}</h2>
         <p className="mx-auto mt-2 max-w-[18rem] text-[15px] font-semibold text-muted">{closing.text}</p>

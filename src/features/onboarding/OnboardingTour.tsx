@@ -227,7 +227,7 @@ function FinalScreen({ onEnter, replay }: { onEnter: () => void; replay: boolean
         <span aria-hidden="true" className="glow-pulse absolute inset-10 rounded-full bg-accent-soft blur-xl" />
         <div ref={mascot} className="ob-drop relative">
           <div className="ob-idle" style={{ animationDelay: '1s' }}>
-            <Mascot pose="jump" className="h-48 drop-shadow-[0_14px_18px_rgb(0_0_0/0.15)] sm:h-56" />
+            <Mascot pose="crown" className="h-48 drop-shadow-[0_14px_18px_rgb(0_0_0/0.15)] sm:h-56" />
           </div>
         </div>
       </div>

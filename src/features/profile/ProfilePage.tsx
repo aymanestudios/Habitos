@@ -14,7 +14,7 @@ import { useTheme } from '@/lib/theme'
 import type { ThemeChoice } from '@/lib/theme'
 import { AccountCard } from './AccountCard'
 import { AvatarEditor } from './AvatarEditor'
-import { Mascot } from '@/components/Mascot'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
 import { openOnboarding } from '@/features/onboarding/useOnboarding'
 import { PrivacyCard } from './PrivacyCard'
 import { StyleCard } from './StyleCard'
@@ -101,7 +101,7 @@ export function ProfilePage() {
 
       {/* Tu compañero: Xeno */}
       <Card className="flex items-center gap-4">
-        <Mascot pose="idle" className="h-20 shrink-0" />
+        <LiveMascot pose="breathe" personality={['blink', 'look', 'wave']} className="h-20" wrapperClassName="shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="text-sm text-muted">Tu compañero</p>
           <p className="truncate text-lg font-bold">Xeno</p>

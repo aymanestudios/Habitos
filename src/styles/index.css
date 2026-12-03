@@ -752,8 +752,6 @@
 .xeno-alive { animation: xeno-alive 3.2s ease-in-out infinite; transform-origin: 50% 100%; will-change: transform; }
 /* Cambio de reacción a reposo fundido (sin cortes) */
 .xeno-layer { transition: opacity 0.18s ease-out; }
-/* Fuera de pantalla no se gasta batería en bucles */
-.mascot-paused, .mascot-paused * { animation-play-state: paused !important; }
 
 /* ===== MUELLES (springs) sin librerías: curvas linear() que rebotan como un muelle =====
    Navegadores sin linear() usan la curva de respaldo (ease-out con rebote suave). */

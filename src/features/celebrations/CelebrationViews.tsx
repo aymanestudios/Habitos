@@ -168,8 +168,8 @@ function RewardBig({ rewards, onClose }: { rewards: RewardLite[]; onClose: () =>
   const rarity = RARITY[main.rarity]
   return (
     <Stage label={`Nuevo logro: ${main.title}`} onClose={onClose} tone={main.rarity === 'legendary' ? 'gold' : 'violet'}>
-      {/* Xeno celebra la insignia especial (39) con su trofeo */}
-      <LiveMascot play="achievement" pose="trophy" className="h-20 drop-shadow-xl" wrapperClassName="animate-cel-mascot mb-2" />
+      {/* Xeno celebra la insignia especial: abre un cofre legendario o recibe su trofeo */}
+      <LiveMascot play={main.rarity === 'legendary' ? 'rewardLegend' : 'achievement'} pose="trophy" className="h-24 drop-shadow-xl" wrapperClassName="animate-cel-mascot mb-2" />
       <p className="animate-cel-up text-[13px] font-extrabold uppercase tracking-[0.18em] text-white/80">
         Nuevo logro · {rarity.label}
       </p>
@@ -261,7 +261,7 @@ function TeamDone({ item, onClose }: { item: Extract<Celebration, { kind: 'team'
           <Avatar name={item.me.name} photo={item.me.avatarPath} color={item.me.avatarColor} className="h-20 w-20 text-2xl ring-4 ring-white/90" />
         </div>
         <div className="animate-cel-mascot -mx-3 z-10">
-          <LiveMascot play="teamSuccess" pose="idle" className="h-24 drop-shadow-xl" />
+          <LiveMascot play="teamSuccess" pose="jumpJoy" className="h-24 drop-shadow-xl" />
         </div>
         <div className="animate-cel-right">
           <Avatar name={item.partner.name} photo={item.partner.avatarPath} color={item.partner.avatarColor} className="h-20 w-20 text-2xl ring-4 ring-white/90" />

@@ -101,19 +101,19 @@ export function teamLines(recap: DayRecap): string[] {
   })
 }
 
-export type Closing = { title: string; text: string; pose: 'jump' | 'checklist' | 'calm' | 'trophy' }
+export type Closing = { title: string; text: string; pose: 'jumpStars' | 'crown' | 'thumbsUp' | 'flameRecover' }
 
 /** Cierre según cómo fue el día. Sin culpa: descansar también vale. */
 export function closingFor(recap: DayRecap): Closing {
   const pct = dayPercent(recap)
   const anything = recap.completed > 0 || recap.xp > 0 || recap.team.some((t) => t.mineDay > 0)
   if (!anything) {
-    return { title: 'No todos los días salen como esperamos', text: 'Lo importante es poder volver a intentarlo. Hoy es un buen día para eso.', pose: 'calm' }
+    return { title: 'No todos los días salen como esperamos', text: 'Lo importante es poder volver a intentarlo. Hoy es un buen día para eso.', pose: 'flameRecover' } // Xeno reaviva una llama débil: ánimo, nunca reproche
   }
   if ((pct !== null && pct >= 70) || (pct === null && recap.completed >= 2) || recap.team.some((t) => t.completed)) {
-    return { title: '¡Menudo día!', text: 'Sigue construyendo tu progreso. Hoy tienes otra oportunidad de brillar.', pose: recap.newRecord ? 'trophy' : 'jump' }
+    return { title: '¡Menudo día!', text: 'Sigue construyendo tu progreso. Hoy tienes otra oportunidad de brillar.', pose: recap.newRecord ? 'crown' : 'jumpStars' }
   }
-  return { title: 'Avanzaste a tu ritmo', text: 'Cada paso cuenta. Hoy tienes otra oportunidad.', pose: 'checklist' }
+  return { title: 'Avanzaste a tu ritmo', text: 'Cada paso cuenta. Hoy tienes otra oportunidad.', pose: 'thumbsUp' }
 }
 
 const LONG = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
@@ -128,4 +128,15 @@ export function dayLabel(date: string, today: string): string {
 
 export function shortDay(date: string): string {
   return SHORT.format(new Date(`${date}T12:00:00Z`)).replace('.', '')
+}
+
+/** Clip de Xeno para la escena de la racha (con datos reales): récord, racha mantenida o llama por reavivar. */
+export function streakPose(recap: Pick<DayRecap, 'streak' | 'newRecord'>): 'flameStar' | 'flameHug' | 'flameRecover' {
+  if (recap.newRecord) return 'flameStar'
+  return recap.streak > 0 ? 'flameHug' : 'flameRecover'
+}
+
+/** Clip de Xeno para la escena de hábitos: enseña su lista completada si fue buen día; si no, sigue escribiendo. */
+export function habitsPose(pct: number | null, completed: number): 'showChecklist' | 'checklistPencil' {
+  return (pct !== null && pct >= 70) || (pct === null && completed >= 2) ? 'showChecklist' : 'checklistPencil'
 }

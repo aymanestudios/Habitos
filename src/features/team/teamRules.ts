@@ -277,3 +277,19 @@ export function duoTier(completed: number): { name: string; next: number | null;
   if (index < 0) return null
   return { name: tiers[index].name, next: tiers[index + 1]?.at ?? null, step: index + 1 }
 }
+
+/** Hitos del reto (en %) que celebra Xeno con una microcelebración. */
+export const TEAM_MARKS = [25, 50, 75] as const
+
+/**
+ * ¿Con esta aportación se ha pasado algún hito (25/50/75 %)? Devuelve el más alto pasado o null.
+ * El 100 % no cuenta aquí: ese lo celebra la ventana de reto completado.
+ */
+export function crossedMark(before: number, after: number, goal: number): number | null {
+  if (!(goal > 0) || !(after > before)) return null
+  const pctBefore = (before / goal) * 100
+  const pctAfter = (after / goal) * 100
+  let crossed: number | null = null
+  for (const mark of TEAM_MARKS) if (pctBefore < mark && pctAfter >= mark && pctAfter < 100) crossed = mark
+  return crossed
+}

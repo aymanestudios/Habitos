@@ -6,6 +6,11 @@ import { Card } from '@/components/Card'
 import { ChoiceChips } from '@/components/ChoiceChips'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
+import type { HeaderMascot } from '@/components/PageHeader'
+import { visualEvent } from '@/features/mascot/mascotBus'
+
+// Xeno organiza contigo: escribe y marca tareas; a veces trabaja con el portátil
+const REMINDERS_XENO: HeaderMascot = { pose: 'writeTasks', personality: ['laptop', 'checklistPencil'], preload: ['laptopDone'] }
 import { HABITS_TABS, SectionTabs } from '@/components/SectionTabs'
 import { PageSkeleton } from '@/components/Skeleton'
 import { TextField } from '@/components/TextField'
@@ -108,10 +113,11 @@ export function RemindersPage() {
             aria-checked={isDone}
             aria-label={isDone ? `Volver a dejar pendiente: ${reminder.title}` : `Marcar como hecho: ${reminder.title}`}
             onClick={() =>
-              update.mutate({
-                id: reminder.id,
-                changes: isDone ? { done_at: null } : completeChanges(reminder, new Date()),
-              })
+              update.mutate(
+                { id: reminder.id, changes: isDone ? { done_at: null } : completeChanges(reminder, new Date()) },
+                // Xeno reacciona cuando el servidor confirma que lo has hecho (no al deshacer)
+                { onSuccess: () => !isDone && visualEvent({ type: 'TASK_DONE' }) },
+              )
             }
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 transition-all active:scale-90 ${
               isDone ? 'border-good bg-good text-on-brand' : 'border-line text-transparent hover:border-brand'
@@ -182,6 +188,7 @@ export function RemindersPage() {
       <PageHeader
         title="Recordatorios"
         subtitle="Que no se te pase nada"
+        mascot={reminders.data && reminders.data.length > 0 && !editing ? REMINDERS_XENO : null}
         action={
           !editing && (
             <button type="button" onClick={openNew} className="btn-primary flex shrink-0 items-center gap-2 px-4 py-2.5">

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Card } from '@/components/Card'
-import { Mascot } from '@/components/Mascot'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
 import { PageHeader } from '@/components/PageHeader'
 import { ProfileAvatar } from '@/components/ProfileAvatar'
 import { Sheet } from '@/components/Sheet'
@@ -78,7 +78,8 @@ export function AchievementsPage() {
             ))}
           </div>
         </div>
-        <Mascot pose="trophy" className="hidden h-24 sm:block" />
+        {/* Xeno con su trofeo (sin ninguno todavía: un cofre por abrir) */}
+        <LiveMascot pose={stats.unlocked > 0 ? 'trophyGet' : 'chestStar'} personality={['wonder', 'wonderHead']} className="h-16 sm:h-24" wrapperClassName="shrink-0" />
       </Card>
 
       {next.length > 0 && (

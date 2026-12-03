@@ -19,9 +19,11 @@ import {
   teamTitle,
   timeLeftText,
   totalPercent,
+  crossedMark,
 } from './teamRules'
 import type { TeamChallenge } from './teamRules'
 import { useAddContribution, useCancelTeamChallenge, useRemoveContribution, useRespondTeamChallenge } from './useTeam'
+import { visualEvent } from '@/features/mascot/mascotBus'
 
 // Panel para apuntar lo que has hecho (solo lo tuyo: el servidor no deja apuntar por otro).
 function ContributeSheet({ challenge, onClose }: { challenge: TeamChallenge | null; onClose: () => void }) {
@@ -51,7 +53,13 @@ function ContributeSheet({ challenge, onClose }: { challenge: TeamChallenge | nu
         onSuccess: (result) => {
           close()
           // Si con esto se cumple el reto, la celebración grande la lanza TeamWatcher (con los datos del servidor)
-          if (result.status !== 'completed') celebrations.xp(0, `+${formatAmount(amount, c.unit)} al reto`)
+          if (result.status !== 'completed') {
+            celebrations.xp(0, `+${formatAmount(amount, c.unit)} al reto`)
+            // ¿Has pasado el 25/50/75 %? Microcelebración de Xeno (una vez por hito y reto)
+            const total = c.mine + c.theirs
+            const mark = crossedMark(total, total + amount, c.goal)
+            visualEvent(mark ? { type: 'TEAM_MILESTONE' } : { type: 'TEAM_PROGRESS' }, mark ? `team-mark:${c.id}:${mark}` : undefined)
+          }
         },
       },
     )
@@ -200,7 +208,13 @@ export function TeamChallengeItem({ challenge: c, mePhoto, meColor }: {
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {c.status === 'pending' && !c.createdByMe && (
           <>
-            <button type="button" disabled={respond.isPending} onClick={() => respond.mutate({ id: c.id, accept: true })} className="btn-primary flex-1 py-2.5 text-sm disabled:opacity-60">
+            <button type="button" disabled={respond.isPending} onClick={() =>
+                respond.mutate(
+                  { id: c.id, accept: true },
+                  // Reto aceptado (servidor): Xeno se enfrenta al reto con ganas (una vez por reto)
+                  { onSuccess: () => visualEvent({ type: 'TEAM_ACCEPTED' }, `team-accepted:${c.id}`) },
+                )
+              } className="btn-primary flex-1 py-2.5 text-sm disabled:opacity-60">
               ¡Me apunto!
             </button>
             <button type="button" disabled={respond.isPending} onClick={() => respond.mutate({ id: c.id, accept: false })} className="rounded-2xl px-4 py-2.5 text-sm font-bold text-muted hover:text-ink">

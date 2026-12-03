@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react'
-import { Mascot } from '@/components/Mascot'
 import { LoadError } from '@/components/LoadError'
 import { Link } from 'react-router'
 import type { FormEvent } from 'react'
@@ -11,6 +10,12 @@ import { SharedStreaksCard } from '@/features/streaks/SharedStreaksCard'
 import { useSignedUrls } from '@/lib/storage'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
+import type { HeaderMascot } from '@/components/PageHeader'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
+import { visualEvent } from '@/features/mascot/mascotBus'
+
+// Xeno en la parte social: saluda y celebra las amistades nuevas (los retos tienen su propio Xeno, más abajo)
+const FRIENDS_XENO: HeaderMascot = { pose: 'wave', personality: ['jumpWink', 'cheer'], reacts: ['friendAdded'], preload: ['highFive'] }
 import { Sheet } from '@/components/Sheet'
 import { PageSkeleton } from '@/components/Skeleton'
 import { errorMessage } from '@/features/habits/habitRules'
@@ -105,6 +110,7 @@ export function FriendsPage() {
       <PageHeader
         title="Amigos"
         subtitle="Constancia en equipo"
+        mascot={overview.friendCount > 0 ? FRIENDS_XENO : null}
         action={
           <button type="button" onClick={() => setAdding(true)} className="btn-primary flex shrink-0 items-center gap-1.5 px-4 py-2.5 text-sm">
             <Icon name="plus" className="h-4 w-4" />
@@ -214,7 +220,14 @@ export function FriendsPage() {
                 <button
                   type="button"
                   disabled={respond.isPending}
-                  onClick={() => row.friendship_id && respond.mutate({ id: row.friendship_id, accept: true })}
+                  onClick={() =>
+                    row.friendship_id &&
+                    respond.mutate(
+                      { id: row.friendship_id, accept: true },
+                      // Amistad confirmada por el servidor: Xeno lo celebra (una vez por amistad)
+                      { onSuccess: () => visualEvent({ type: 'FRIEND_ADDED' }, `friend:${row.friendship_id}`) },
+                    )
+                  }
                   className="btn-primary px-4 py-2"
                 >
                   Aceptar
@@ -236,7 +249,7 @@ export function FriendsPage() {
 
       {overview.friendCount === 0 ? (
         <Card className="flex flex-col items-center text-center">
-          <Mascot pose="wave" className="mb-2 h-32" />
+          <LiveMascot pose="wave" reacts={['friendAdded']} className="h-32" wrapperClassName="mb-2" />
           <h2 className="text-lg font-bold">Mejor acompañado</h2>
           <p className="mt-1 text-muted">
             Cuando tengas amigos, aquí veréis quién suma más XP cada semana. Solo comparten nivel, XP y racha: tus

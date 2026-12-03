@@ -128,7 +128,8 @@ export function LoginPage() {
     <div className="flex min-h-dvh items-center justify-center px-5 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
-          <Mascot pose="wave" className="mb-3 h-36" />
+          {/* Xeno saluda; recién registrado, se alegra (el formulario no espera al GIF: primero va un fotograma ligero) */}
+          <Mascot pose={pendingEmail ? 'cheer' : 'wave'} className="mb-3 h-36" />
           <h1 className="text-3xl font-bold tracking-tight">{APP_NAME}</h1>
           <p className="mt-1 text-muted">Constancia en equipo</p>
         </div>

@@ -17,7 +17,8 @@ import { visualEvent } from '@/features/mascot/mascotBus'
 type Api = {
   celebrate: (item: Celebration) => void
   /** "+15 XP" (o un aviso corto) que vuela hacia la barra de nivel. `amount` = XP real del servidor. */
-  xp: (amount: number, text?: string) => void
+  /** `habit`: nombre del hábito que dio el XP (Xeno hace su animación propia: beber agua, leer…). */
+  xp: (amount: number, text?: string, habit?: string) => void
   /** true mientras se ve una celebración grande o mediana (para que Xeno en Inicio no "compita"). */
   busy: boolean
 }
@@ -101,10 +102,12 @@ export function CelebrationProvider({ children }: { children: ReactNode }) {
     if (next) window.setTimeout(() => setActive(next), 220)
   }, [])
 
-  const xp = useCallback((amount: number, text?: string) => {
+  const xp = useCallback((amount: number, text?: string, habit?: string) => {
     if (!Number.isFinite(amount) || (amount === 0 && !text)) return
     flyXp(amount, text)
-    visualEvent({ type: 'XP_GAINED', amount }) // Xeno reacciona solo si ganas XP (lo confirma el servidor)
+    // Xeno reacciona solo si ganas XP (lo confirma el servidor). Con el hábito, su animación propia si la tiene.
+    if (habit) visualEvent({ type: 'HABIT_COMPLETED', title: habit, xp: amount })
+    else visualEvent({ type: 'XP_GAINED', amount })
     setAnnounce(text ?? (amount > 0 ? `Has ganado ${amount} XP` : `Se han quitado ${Math.abs(amount)} XP`))
   }, [])
 
@@ -122,7 +125,8 @@ export function CelebrationProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!active || active.kind !== 'rewards') return
     const special = active.rewards.some((r) => r.rarity === 'epic' || r.rarity === 'legendary')
-    if (!special) visualEvent({ type: 'REWARD_UNLOCKED', special }, `rewards:${active.rewards.map((r) => r.id).sort().join(',')}`)
+    const rarity = active.rewards.some((r) => r.rarity === 'special') ? 'special' : 'common'
+    if (!special) visualEvent({ type: 'REWARD_UNLOCKED', rarity }, `rewards:${active.rewards.map((r) => r.id).sort().join(',')}`)
   }, [active])
 
   const api = useMemo<Api>(() => ({ celebrate, xp, busy: active !== null }), [celebrate, xp, active])

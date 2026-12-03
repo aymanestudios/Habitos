@@ -4,6 +4,10 @@ import { Link } from 'react-router'
 import { Card } from '@/components/Card'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
+import type { HeaderMascot } from '@/components/PageHeader'
+
+// Xeno acompaña mientras miras tu progreso: lee y entiende; a veces tiene una idea o investiga huellas
+const STATS_XENO: HeaderMascot = { pose: 'readLearn', personality: ['readFlame', 'flameTracks', 'look'] }
 import { ProgressBar } from '@/components/ProgressBar'
 import { PageSkeleton } from '@/components/Skeleton'
 // Como Hoy, esta pantalla junta datos de otras partes: por eso importa de habits y profile.
@@ -80,11 +84,11 @@ export function StatsPage() {
 
   return (
     <div className="stagger space-y-6">
-      <PageHeader title="Estadísticas" subtitle="Tu constancia, de un vistazo" />
+      <PageHeader title="Estadísticas" subtitle="Tu constancia, de un vistazo" mascot={hasData ? STATS_XENO : null} />
 
       {!hasData ? (
         <Card className="flex flex-col items-center text-center">
-          <Mascot pose="read" className="mb-2 h-32" />
+          <Mascot pose="curious" className="mb-2 h-32" />
           <h2 className="text-lg font-bold">Aún no hay nada que medir</h2>
           <p className="mt-1 text-muted">Crea un hábito diario y márcalo unos días: aquí verás cómo avanzas.</p>
           <Link to="/habitos/nuevo" className="btn-primary mt-4 inline-flex items-center gap-2 px-5 py-3">

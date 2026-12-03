@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Mascot } from '@/components/Mascot'
+import { LiveMascot } from '@/features/mascot/LiveMascot'
+import type { MascotState } from '@/features/mascot/mascotStates'
 import { Card } from '@/components/Card'
 import { Icon } from '@/components/Icon'
 import { Skeleton } from '@/components/Skeleton'
@@ -12,6 +13,8 @@ import type { TeamFriend } from './CreateTeamSheet'
 import { TeamChallengeItem } from './TeamChallengeItem'
 import { friendlyTeamError } from './teamRules'
 import { useTeamChallenges } from './useTeam'
+
+const TEAM_REACTIONS: MascotState[] = ['teamAccepted', 'teamProgress', 'teamMilestone', 'teamSuccess']
 
 // Retos en equipo (Amigos): invitaciones, retos en marcha e historial. Sustituye a "Retos relámpago".
 export function TeamChallengesCard({ friends }: { friends: TeamFriend[] }) {
@@ -30,15 +33,27 @@ export function TeamChallengesCard({ friends }: { friends: TeamFriend[] }) {
   const history = list.filter((c) => c.status !== 'pending' && c.status !== 'active')
   const oldFlash = (legacy.data ?? []).filter((c) => c.isCurrent)
   const me = { photo: profile.data?.avatar_path ?? null, color: profile.data?.avatar_color ?? null }
+  const empty = team.isSuccess && list.length === 0 && oldFlash.length === 0
   const item = (c: (typeof list)[number]) => <TeamChallengeItem key={c.id} challenge={c} mePhoto={me.photo} meColor={me.color} />
 
   return (
     <Card>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
+        <h2 className="flex min-w-0 flex-1 items-center gap-2 text-lg font-bold">
           <Icon name="friends" className="h-5 w-5 text-brand-ink" />
           Retos en equipo
         </h2>
+        {/* Xeno de los retos: se sorprende si te invitan, se enfrenta al reto si hay alguno en marcha.
+            Solo reacciona a eventos de retos (el de la cabecera de Amigos se encarga de las amistades). */}
+        {!empty && (
+          <LiveMascot
+            pose={incoming.length > 0 ? 'surprise' : 'challenge'}
+            reacts={TEAM_REACTIONS}
+            preload={['clap', 'jumpSparkle']}
+            className="-my-2 h-14"
+            wrapperClassName="shrink-0"
+          />
+        )}
         <button type="button" onClick={() => setCreating(true)} className="btn-primary flex items-center gap-1 px-3 py-2 text-sm">
           <Icon name="plus" className="h-4 w-4" />
           Nuevo
@@ -49,9 +64,9 @@ export function TeamChallengesCard({ friends }: { friends: TeamFriend[] }) {
       {team.isError && <p className="mt-3 text-sm text-danger">{friendlyTeamError(errorMessage(team.error))}</p>}
       {team.isPending && <Skeleton className="mt-4 h-28 rounded-3xl" />}
 
-      {team.isSuccess && list.length === 0 && oldFlash.length === 0 && (
+      {empty && (
         <div className="mt-4 flex items-center gap-3 rounded-3xl bg-surface-2 p-4">
-          <Mascot pose="wave" className="h-16 shrink-0" />
+          <LiveMascot pose="challenge" reacts={TEAM_REACTIONS} className="h-16" wrapperClassName="shrink-0" />
           <p className="text-sm">
             <span className="block font-bold">Aún no tenéis retos</span>
             <span className="text-muted">Propón uno: 20 km entre los dos, 100 páginas, una semana de estudio…</span>

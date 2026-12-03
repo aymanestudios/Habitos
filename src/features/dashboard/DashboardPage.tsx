@@ -9,7 +9,7 @@ import { Mascot } from '@/components/Mascot'
 import { LiveMascot } from '@/features/mascot/LiveMascot'
 import { dayAlreadyCelebrated } from '@/features/celebrations/celebrationRules'
 import { greetOnce } from '@/features/mascot/mascotBus'
-import { MOOD_POSE, mascotMood, reactionFor } from './mascotRules'
+import { homePersonality, homePose, mascotMood, reactionFor } from './mascotRules'
 import type { XenoClip } from '@/features/mascot/xenoClips'
 import { easyStart, takeRecap, welcomeFor } from './homeRules'
 import { HomeChallenges } from '@/features/challenges/HomeChallenges'
@@ -48,7 +48,7 @@ import { useNow } from '@/lib/useNow'
 import { useToday } from '@/lib/useToday'
 
 // Reacciones probables en Inicio: se precargan cuando el navegador está libre (el resto, al usarse)
-const PRELOAD_HOME: XenoClip[] = ['jump', 'trophy']
+const PRELOAD_HOME: XenoClip[] = ['habitDone', 'jumpJoy', 'checklistCrown']
 
 type View = 'today' | 'yesterday'
 
@@ -77,7 +77,7 @@ export function DashboardPage() {
   const [greet] = useState(greetOnce) // Xeno saluda al entrar, una vez por sesión
   const addProgress = useAddProgress(from, today, (xpDelta, change) => {
     if (xpDelta !== 0) {
-      celebrations.xp(xpDelta)
+      celebrations.xp(xpDelta, undefined, change.delta > 0 ? change.habit.title : undefined)
     } else if (change.delta > 0 && change.habit.target_value === null && change.date === change.habit.start_date) {
       // El día que se crea un hábito no da XP (regla anti-trampas): se lo explicamos en vez de callar
       celebrations.xp(0, 'Primer día: mañana ya suma XP')
@@ -380,7 +380,8 @@ export function DashboardPage() {
 
         {!hasHabits ? (
           <Card className="flex flex-col items-center text-center">
-            <LiveMascot pose="wave" className="h-32" wrapperClassName="mb-2" />
+            {/* Sin hábitos: Xeno marca su primer hábito (y saluda al entrar, una vez por sesión) */}
+            <LiveMascot play={greet} pose="firstHabit" className="h-32" wrapperClassName="mb-2" />
             <h2 className="text-lg font-bold">Aún no tienes hábitos</h2>
             <p className="mt-1 text-muted">Crea el primero y empieza tu racha.</p>
             <Link
@@ -406,11 +407,12 @@ export function DashboardPage() {
                     {isToday ? (reaction?.text ?? mascot.text) : message.text}
                   </p>
                 </div>
-                {/* Xeno: saluda al entrar y reacciona a tus hábitos (precarga el salto y el trofeo, lo probable aquí) */}
+                {/* Xeno: saluda al entrar, reacciona a tus hábitos y de vez en cuando hace algún gesto */}
                 <LiveMascot
                   play={greet}
                   preload={PRELOAD_HOME}
-                  pose={MOOD_POSE[mascot.mood]}
+                  pose={homePose(mascot.mood, progress.data?.current_streak ?? 0)}
+                  personality={homePersonality(mascot.mood, progress.data?.current_streak ?? 0, hour)}
                   className="h-16 min-[400px]:h-20"
                   wrapperClassName="shrink-0"
                 />

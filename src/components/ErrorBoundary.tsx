@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-bg px-6 text-center text-ink">
         <div className="max-w-sm">
-          <img src="/xeno/xeno-sleep-still.webp" alt="" aria-hidden="true" width={382} height={406} className="mx-auto mb-4 h-24 w-auto" />
+          <img src="/xeno/clumsy-still.webp" alt="" aria-hidden="true" className="mx-auto mb-4 h-24 w-auto" />
           <h1 className="text-2xl font-bold">Algo se ha torcido</h1>
           <p className="mt-2 text-muted">
             Esta pantalla ha tenido un problema. Tus hábitos y tu progreso están a salvo.

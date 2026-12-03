@@ -48,16 +48,35 @@ export function mascotMood(input: MascotInput): { mood: MascotMood; text: string
   return { mood, text }
 }
 
-// Clip de reposo de Xeno para cada ánimo (public/xeno; catálogo en features/mascot/xenoAnimations.ts)
+// Clip de reposo de Xeno en Inicio según cómo va tu día (catálogo en features/mascot/xenoAnimations.ts)
 export const MOOD_POSE: Record<MascotMood, XenoClip> = {
-  new: 'wave',
-  sleepy: 'sleep',
-  hello: 'idle',
-  cheer: 'checklist',
-  proud: 'checklist',
-  party: 'jump',
-  worried: 'calm', // ánimo cercano, nunca castigo
-  rest: 'sleep',
+  new: 'firstHabit', // aún sin hábitos: marca su primer hábito
+  sleepy: 'drowsy', // antes de las 9: se balancea con sueño
+  hello: 'breathe',
+  cheer: 'idle',
+  proud: 'checklist', // casi todo hecho
+  party: 'jump', // día completo
+  worried: 'flameShield', // se acaba el día con la racha en juego: protege la hoguera (ánimo, no reproche)
+  rest: 'readCalm', // día libre: lee tranquilo
+}
+
+/** Pose de Inicio: con racha, el día completo se celebra bailando con la llama. */
+export function homePose(mood: MascotMood, streak: number): XenoClip {
+  if (mood === 'party' && streak > 0) return 'flameDance'
+  return MOOD_POSE[mood]
+}
+
+/**
+ * Gestos ocasionales de Xeno en Inicio (de vez en cuando, nunca mientras usas la app).
+ * Con racha, juega con su llama; por la mañana o de noche, bosteza; con la racha en peligro, protege la llama.
+ */
+export function homePersonality(mood: MascotMood, streak: number, hour: number): XenoClip[] {
+  if (mood === 'worried') return ['flameWind', 'flameWindHug', 'blink']
+  if (mood === 'sleepy') return ['yawn', 'blink']
+  const gestures: XenoClip[] = ['blink', 'look', 'jumpShadow']
+  if (streak > 0) gestures.push('flameHug', 'flameDiscover', 'flameMagic', 'flameSpark', 'flamePeek', 'flameHide', 'flameRun', 'flameDefend')
+  if (hour < 10 || hour >= 22) gestures.push('yawn')
+  return gestures
 }
 
 const REACTIONS = ['¡Uno menos!', '¡Eso es!', '¡Bien hecho!', '¡Sumando!', '¡Así se hace!', '¡Me encanta verte así!']

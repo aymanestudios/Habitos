@@ -7,10 +7,14 @@ import { Card } from '@/components/Card'
 import { ChoiceChips } from '@/components/ChoiceChips'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
+import type { HeaderMascot } from '@/components/PageHeader'
 import { HABITS_TABS, SectionTabs } from '@/components/SectionTabs'
 import { CATEGORY_LABEL, CATEGORY_OPTIONS, DIFFICULTY_LABEL, habitMeta } from './habitRules'
 import type { Category, Habit } from './habitRules'
 import { useHabits } from './useHabits'
+
+// Xeno en la cabecera: planifica en su agenda y, de vez en cuando, escribe o abraza su lista
+const HABITS_XENO: HeaderMascot = { pose: 'plan', personality: ['checklistPencil', 'checklistHug', 'writeTasks'] }
 
 type Filter = 'all' | 'daily' | 'weekly'
 type CategoryFilter = 'all' | Category
@@ -73,6 +77,7 @@ export function HabitsPage() {
       <PageHeader
         title="Hábitos"
         subtitle="Todo lo que quieres sostener en el tiempo"
+        mascot={habits.isSuccess && active.length === 0 ? null : HABITS_XENO}
         action={
           <Link
             to="/habitos/nuevo"
@@ -94,7 +99,7 @@ export function HabitsPage() {
 
       {habits.isSuccess && active.length === 0 && (
         <Card className="flex flex-col items-center text-center">
-          <Mascot pose="wave" className="mb-2 h-32" />
+          <Mascot pose="checklistAppear" className="mb-2 h-32" />
           <h2 className="text-lg font-bold">Aún no tienes hábitos</h2>
           <p className="mt-1 text-muted">Crea el primero y empieza tu racha.</p>
           <Link

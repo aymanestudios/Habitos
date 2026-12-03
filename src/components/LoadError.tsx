@@ -28,7 +28,7 @@ export function LoadError({ what, onRetry, compact = false }: Props) {
 
   return (
     <div className="flex flex-col items-center rounded-3xl border-2 border-line bg-surface p-6 text-center" role="alert">
-      <Mascot pose="sleep" className="h-20" />
+      <Mascot pose="clumsy" className="h-20" />
       <p className="mt-3 font-bold">No se pudo cargar {what}</p>
       <p className="mt-1 text-sm text-muted">Revisa la conexión e inténtalo otra vez.</p>
       {retry}

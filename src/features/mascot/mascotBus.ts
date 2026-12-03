@@ -1,11 +1,12 @@
 import { useSyncExternalStore } from 'react'
-import { accepts, durationOf, stateForEvent } from './mascotStates'
+import { accepts, durationOf, pickClip, stateForEvent } from './mascotStates'
 import type { MascotState, Reaction, VisualEvent } from './mascotStates'
+import type { XenoClip } from './xenoClips'
 
 // El controlador de Xeno: un único sitio donde se entera de lo que pasa.
 // Las pantallas y vigilantes avisan con visualEvent(evento, clave). Aquí se decide:
 //   1) si es un evento repetido (misma clave = mismo evento real) → se ignora;
-//   2) qué estado le toca (mascotStates);
+//   2) qué estado y qué clip le tocan (mascotStates; el clip se elige aquí una vez, todos los Xeno ven el mismo);
 //   3) si puede interrumpir lo que está sonando (prioridades).
 // Cada Xeno montado (LiveMascot) escucha y lo reproduce si está a la vista. Las celebraciones grandes
 // (ventanas) van aparte, por la cola de CelebrationProvider: nunca se superponen.
@@ -23,13 +24,14 @@ function emit() {
   listeners.forEach((listener) => listener())
 }
 
-export function reactMascot(state: MascotState) {
-  const ms = durationOf(state)
-  if (ms <= 0) return
+export function reactMascot(state: MascotState, chosen?: XenoClip) {
   const now = Date.now()
   if (!accepts(current, state, now)) return
+  const clip = chosen ?? pickClip(state)
+  const ms = durationOf(state, clip)
+  if (ms <= 0) return
   counter += 1
-  current = { state, id: counter, until: now + ms }
+  current = { state, clip, id: counter, until: now + ms }
   window.clearTimeout(timer)
   timer = window.setTimeout(() => {
     current = null
@@ -50,8 +52,8 @@ export function isDuplicateEvent(key: string | undefined): boolean {
 /** "Ha pasado esto" → Xeno reacciona si corresponde. `key` identifica el evento real (p. ej. `level:7`). */
 export function visualEvent(event: VisualEvent, key?: string) {
   if (isDuplicateEvent(key)) return
-  const state = stateForEvent(event)
-  if (state) reactMascot(state)
+  const result = stateForEvent(event)
+  if (result) reactMascot(result.state, result.clip)
 }
 
 function subscribe(listener: () => void) {
